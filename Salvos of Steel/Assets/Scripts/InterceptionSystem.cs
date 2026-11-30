@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class InterceptionSystem : MonoBehaviour
 {
     [Header("Interception Settings")]
-    public float activationWindow = 2f;
+    public float activationWindow = 5f;
     public float cooldownDuration = 15f;
 
     [Header("Target Settings")]

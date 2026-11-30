@@ -42,6 +42,8 @@ public class PlayerHealth : MonoBehaviour
         {
             isDestroyed = true;
             Debug.Log("PLAYER SHIP DESTROYED!");
+
+            Destroy(gameObject);
         }
     }
 

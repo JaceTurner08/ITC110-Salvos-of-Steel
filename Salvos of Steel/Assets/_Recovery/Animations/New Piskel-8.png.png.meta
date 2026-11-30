@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 782512a8a578d0342ba12f0aebc89297
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2431996629346840933
+    second: New Piskel-8.png_0
+  - first:
+      213: -7233470654050409963
+    second: New Piskel-8.png_1
+  - first:
+      213: -5859575776896072764
+    second: New Piskel-8.png_2
+  - first:
+      213: 368475283785843907
+    second: New Piskel-8.png_3
+  - first:
+      213: -8648338014075645236
+    second: New Piskel-8.png_4
+  - first:
+      213: 912806696552571349
+    second: New Piskel-8.png_5
+  - first:
+      213: -1563602490001890468
+    second: New Piskel-8.png_6
+  - first:
+      213: 2884588323774278167
+    second: New Piskel-8.png_7
+  - first:
+      213: 7297912383256440714
+    second: New Piskel-8.png_8
+  - first:
+      213: 8999625472554989483
+    second: New Piskel-8.png_9
+  - first:
+      213: 3491110665851615070
+    second: New Piskel-8.png_10
+  - first:
+      213: -7898544908828954243
+    second: New Piskel-8.png_11
+  - first:
+      213: 125693539322883258
+    second: New Piskel-8.png_12
+  - first:
+      213: 1683503132408753085
+    second: New Piskel-8.png_13
+  - first:
+      213: -6193631557130125618
+    second: New Piskel-8.png_14
+  - first:
+      213: 8089872463062256442
+    second: New Piskel-8.png_15
+  - first:
+      213: -498158909014992144
+    second: New Piskel-8.png_16
+  - first:
+      213: -6921649740965109736
+    second: New Piskel-8.png_17
+  - first:
+      213: 6221124660081904101
+    second: New Piskel-8.png_18
+  - first:
+      213: -8389883127895571241
+    second: New Piskel-8.png_19
+  - first:
+      213: -7827455016430824891
+    second: New Piskel-8.png_20
+  - first:
+      213: -300779198460090333
+    second: New Piskel-8.png_21
+  - first:
+      213: 3505492336849748867
+    second: New Piskel-8.png_22
+  - first:
+      213: 2969897124097058074
+    second: New Piskel-8.png_23
+  - first:
+      213: 5483554547344523975
+    second: New Piskel-8.png_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: New Piskel-8.png_0
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 212
+        width: 31
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e85dc63ffcf3ed0800000000000000
+      internalID: -2431996629346840933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_1
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 211
+        width: 43
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512ec14c3cc8d9b90800000000000000
+      internalID: -7233470654050409963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_2
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 215
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c340a350ea9eaea0800000000000000
+      internalID: -5859575776896072764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_3
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 212
+        width: 34
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c4019e71561d1500800000000000000
+      internalID: 368475283785843907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_4
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 213
+        width: 38
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc29385a56eeaf780800000000000000
+      internalID: -8648338014075645236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_5
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 212
+        width: 39
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d12d90bad0faac00800000000000000
+      internalID: 912806696552571349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_6
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 213
+        width: 32
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c536585d1d7fc4ae0800000000000000
+      internalID: -1563602490001890468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_7
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 214
+        width: 48
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a2ec91ccd180820800000000000000
+      internalID: 2884588323774278167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_8
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 209
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8face585a4674560800000000000000
+      internalID: 7297912383256440714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_9
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 212
+        width: 31
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7723b6fa715ec70800000000000000
+      internalID: 8999625472554989483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_10
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 209
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57b9a567aae27030800000000000000
+      internalID: 3491110665851615070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 600
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71b7c2f04bb26290800000000000000
+      internalID: -7898544908828954243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_12
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 140
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abce6e9ab9d8eb100800000000000000
+      internalID: 125693539322883258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_13
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 146
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb2b79ed210d5710800000000000000
+      internalID: 1683503132408753085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_14
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 144
+        width: 32
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecefb9ff9eccb0aa0800000000000000
+      internalID: -6193631557130125618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_15
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 146
+        width: 34
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3b4a07a420054070800000000000000
+      internalID: 8089872463062256442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_16
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 151
+        width: 29
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fa17729c1f2619f0800000000000000
+      internalID: -498158909014992144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_17
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 136
+        width: 44
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810a91aab3c51ff90800000000000000
+      internalID: -6921649740965109736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_18
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 149
+        width: 42
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e9ca9bdaefd55650800000000000000
+      internalID: 6221124660081904101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_19
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 153
+        width: 46
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4cdb62fb5219b80800000000000000
+      internalID: -8389883127895571241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_20
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 155
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5429a4a522b4f5390800000000000000
+      internalID: -7827455016430824891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_21
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 155
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328a5ff99ea63dbf0800000000000000
+      internalID: -300779198460090333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_22
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 158
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38388cc15b206a030800000000000000
+      internalID: 3505492336849748867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_23
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 149
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15624df2b1373920800000000000000
+      internalID: 2969897124097058074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: New Piskel-8.png_24
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 158
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2c2f4cecf791c40800000000000000
+      internalID: 5483554547344523975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      New Piskel-8.png_0: -2431996629346840933
+      New Piskel-8.png_1: -7233470654050409963
+      New Piskel-8.png_10: 3491110665851615070
+      New Piskel-8.png_11: -7898544908828954243
+      New Piskel-8.png_12: 125693539322883258
+      New Piskel-8.png_13: 1683503132408753085
+      New Piskel-8.png_14: -6193631557130125618
+      New Piskel-8.png_15: 8089872463062256442
+      New Piskel-8.png_16: -498158909014992144
+      New Piskel-8.png_17: -6921649740965109736
+      New Piskel-8.png_18: 6221124660081904101
+      New Piskel-8.png_19: -8389883127895571241
+      New Piskel-8.png_2: -5859575776896072764
+      New Piskel-8.png_20: -7827455016430824891
+      New Piskel-8.png_21: -300779198460090333
+      New Piskel-8.png_22: 3505492336849748867
+      New Piskel-8.png_23: 2969897124097058074
+      New Piskel-8.png_24: 5483554547344523975
+      New Piskel-8.png_3: 368475283785843907
+      New Piskel-8.png_4: -8648338014075645236
+      New Piskel-8.png_5: 912806696552571349
+      New Piskel-8.png_6: -1563602490001890468
+      New Piskel-8.png_7: 2884588323774278167
+      New Piskel-8.png_8: 7297912383256440714
+      New Piskel-8.png_9: 8999625472554989483
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class HelicopterDeployment : MonoBehaviour
 {
@@ -9,6 +10,19 @@ public class HelicopterDeployment : MonoBehaviour
 
     private GameObject activeHelicopter;
 
+    private bool helicopterSpawnReady = false;
+
+    private void Start()
+    {
+        StartCoroutine(EnableHelicopterAfterDelay());
+    }
+
+    private IEnumerator EnableHelicopterAfterDelay()
+    {
+        yield return new WaitForSeconds(15f);
+        helicopterSpawnReady = true;
+    }
+
     void Update()
     {
         if (Keyboard.current == null)
@@ -16,6 +30,12 @@ public class HelicopterDeployment : MonoBehaviour
 
         if (Keyboard.current.hKey.wasPressedThisFrame)
         {
+            if (!helicopterSpawnReady)
+            {
+                Debug.Log("Helicopter deployment unavailable. Wait 15 seconds after battle start.");
+                return;
+            }
+
             DeployHelicopter();
         }
     }

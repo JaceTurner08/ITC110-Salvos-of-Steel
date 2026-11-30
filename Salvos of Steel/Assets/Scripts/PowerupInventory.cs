@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class PowerupInventory : MonoBehaviour
@@ -11,6 +12,15 @@ public class PowerupInventory : MonoBehaviour
 
     [Header("Interception Inventory")]
     public int interceptionCount = 0;
+
+    [Header("Railgun Inventory")]
+    public int railgunCount = 0;
+
+    [Header("HUD Settings")]
+    public bool showPowerupHUD = false;
+
+    // Only one inventory is allowed to draw the HUD.
+    private static PowerupInventory hudOwner;
 
     public void AddSmokeScreen()
     {
@@ -33,7 +43,15 @@ public class PowerupInventory : MonoBehaviour
     public void AddInterception()
     {
         interceptionCount++;
-        Debug.Log("Interception System collected! Total: " + interceptionCount);
+        Debug.Log("INTERCEPTION ADDED! Inventory: " + gameObject.name +
+        " | Count: " + interceptionCount +
+        " | Inventory ID: " + GetInstanceID());
+    }
+
+    public void AddRailgun()
+    {
+        railgunCount++;
+        Debug.Log("Railgun collected! Total: " + railgunCount);
     }
 
     public bool UseEmergencyFuel()
@@ -72,41 +90,47 @@ public class PowerupInventory : MonoBehaviour
         return true;
     }
 
+    public bool UseRailgun()
+    {
+        if (railgunCount <= 0)
+            return false;
+
+        railgunCount--;
+        return true;
+    }
+
+    void OnEnable()
+    {
+        if (showPowerupHUD && hudOwner == null)
+        {
+            hudOwner = this;
+        }
+    }
+
+    void OnDisable()
+    {
+        if (hudOwner == this)
+        {
+            hudOwner = null;
+        }
+    }
+
     void OnGUI()
     {
-        GUIStyle style = new GUIStyle();
+        // Only the designated HUD owner draws.
+        if (!showPowerupHUD || hudOwner != this)
+            return;
+
+        GUIStyle style = new GUIStyle(GUI.skin.label);
         style.fontSize = 18;
         style.normal.textColor = Color.white;
         style.fontStyle = FontStyle.Bold;
 
-        GUI.Label(
-            new Rect(Screen.width - 230, 20, 220, 30),
-            "POWERUPS",
-            style
-        );
-
-        GUI.Label(
-            new Rect(Screen.width - 230, 50, 220, 30),
-            "1 - Emergency Fuel: " + emergencyFuelCount,
-            style
-        );
-
-        GUI.Label(
-            new Rect(Screen.width - 230, 80, 220, 30),
-            "2 - Airstrike: " + airstrikeCount,
-            style
-        );
-
-        GUI.Label(
-            new Rect(Screen.width - 230, 110, 250, 30),
-            "3 - Smoke Screen: " + smokeScreenCount,
-            style
-        );
-
-        GUI.Label(
-            new Rect(Screen.width - 230, 140, 250, 30),
-            "4 - Interception: " + interceptionCount,
-            style
-        );
+        GUI.Label(new Rect(Screen.width - 230, 20, 220, 30), "POWERUPS", style);
+        GUI.Label(new Rect(Screen.width - 230, 50, 220, 30), "1 - Emergency Fuel: " + emergencyFuelCount, style);
+        GUI.Label(new Rect(Screen.width - 230, 80, 220, 30), "2 - Airstrike: " + airstrikeCount, style);
+        GUI.Label(new Rect(Screen.width - 230, 110, 250, 30), "3 - Smoke Screen: " + smokeScreenCount, style);
+        GUI.Label(new Rect(Screen.width - 230, 140, 250, 30), "4 - Interception: " + interceptionCount, style);
+        GUI.Label(new Rect(Screen.width - 230, 170, 250, 30), "5 - Railgun: " + railgunCount, style);
     }
 }
