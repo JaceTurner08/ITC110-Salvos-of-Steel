@@ -13,6 +13,8 @@ public class RailgunSystem : MonoBehaviour
     public float damage = 25000f;
     public float beamLifetime = 2f;
 
+    public AudioClip railgunFire;
+
     [Header("Beam Settings")]
     [Tooltip("Extra width for detecting enemies hit by the beam.")]
     public float damageWidthMultiplier = 1f;
