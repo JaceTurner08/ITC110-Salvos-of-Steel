@@ -28,11 +28,7 @@ public class MissileProjectile : MonoBehaviour
 
     private Coroutine guidanceCoroutine;
 
-    public void SetTarget(
-        Transform newTarget,
-        float missileDamage,
-        bool allowHelicopterDamage = false,
-        bool allowPlayerDamage = false)
+    public void SetTarget(Transform newTarget, float missileDamage, bool allowHelicopterDamage = false, bool allowPlayerDamage = false)
     {
         target = newTarget;
         damage = missileDamage;
@@ -191,13 +187,13 @@ public class MissileProjectile : MonoBehaviour
                 return;
             }
         }
-
         if (canDamagePlayer)
         {
             PlayerHealth player =
                 other.GetComponentInParent<PlayerHealth>();
 
-            if (player != null)
+            // Only damage the specific player ship this missile targets.
+            if (player != null && player.transform == target)
             {
                 player.TakeDamage(Mathf.RoundToInt(damage));
                 Destroy(gameObject);

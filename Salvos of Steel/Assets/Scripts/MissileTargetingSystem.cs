@@ -228,6 +228,8 @@ public class MissileTargetingSystem : MonoBehaviour
             return;
         }
 
+        Debug.Log("Player 2 missile target: " + player.name + " | My ship: " + gameObject.name);
+
         ProcessTarget(player.transform, true);
     }
 
@@ -252,14 +254,8 @@ public class MissileTargetingSystem : MonoBehaviour
             }
         }
 
-        // Player 2's L2 lock is immediate.
-        if (instantLock)
-        {
-            targetLocked = true;
-            currentLockTime = lockOnTime;
-        }
-        // Player 1 retains the five-second lock.
-        else if (!targetLocked)
+        // Both players must maintain targeting for the full lock-on duration.
+        if (!targetLocked)
         {
             currentLockTime += Time.deltaTime;
 
