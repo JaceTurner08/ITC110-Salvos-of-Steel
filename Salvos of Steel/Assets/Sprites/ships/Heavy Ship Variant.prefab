@@ -638,6 +638,10 @@ MonoBehaviour:
   smallMissileDamage: 4500
   smallMissileReloadTime: 5
   uiPosition: {x: 20, y: 100}
+  bigMissileLaunchSound: {fileID: 8300000, guid: 7a4bf829d92df704aa7bf4291e450b3f, type: 3}
+  smallMissileLaunchSound: {fileID: 8300000, guid: c8978173a209d9641a81e022689ee1e5, type: 3}
+  targetLockSound: {fileID: 8300000, guid: a7871914075d213449fa9f8d9d0139e6, type: 3}
+  missileMixerGroup: {fileID: -2982342161873432657, guid: fe841c688689bad4ab914b3ab8f93c9f, type: 2}
 --- !u!114 &1881200737041287891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -652,7 +656,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChaffController
   guidanceDisruptionDuration: 5
   cooldownDuration: 12
-  chaffEffectPrefab: {fileID: 0}
+  chaffEffectPrefab: {fileID: 6106225354619061172, guid: 3a2e4a2ec9d0fd843a620cddaaae7db0, type: 3}
   effectDuration: 0.6
 --- !u!114 &4319584108565856783
 MonoBehaviour:
@@ -846,7 +850,7 @@ MonoBehaviour:
   railgunBeamPrefab: {fileID: 6418990745747374112, guid: eacf34e8e9a949b419188f7a85978707, type: 3}
   railgunLaunchPoint: {fileID: 2286812171319621291}
   chargeTime: 4
-  damage: 25000
+  damage: 30000
   beamLifetime: 2
   damageWidthMultiplier: 1
 --- !u!114 &2436230956635030105
@@ -861,8 +865,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cef7a5070d806b4485e77f882f94813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthBar
-  playerHealth: {fileID: 0}
-  healthBarFill: {fileID: 0}
+  playerHealth: {fileID: 4319584108565856783}
+  healthBarFill: {fileID: 6716018828950673414}
 --- !u!4 &3534335379509441323 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7505372987505437511, guid: a336c837e4c16444282451d285f1e1bd, type: 3}

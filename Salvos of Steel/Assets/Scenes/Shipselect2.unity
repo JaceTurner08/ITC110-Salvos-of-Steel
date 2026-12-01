@@ -202,8 +202,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 137174525}
-        m_TargetAssemblyTypeName: shipMenu, Assembly-CSharp
+      - m_Target: {fileID: 137174526}
+        m_TargetAssemblyTypeName: shipMenu2, Assembly-CSharp
         m_MethodName: shipSelectConfirm
         m_Mode: 1
         m_Arguments:
@@ -311,8 +311,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: CONFIRM
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 0}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -432,7 +432,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 109913067}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
@@ -583,8 +583,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 0}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -671,6 +671,7 @@ GameObject:
   m_Component:
   - component: {fileID: 137174524}
   - component: {fileID: 137174525}
+  - component: {fileID: 137174526}
   m_Layer: 0
   m_Name: MediumshipConfirm
   m_TagString: Untagged
@@ -703,11 +704,23 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 137174523}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46f6855dcbb45b34e9267ab4c4c30836, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &137174526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137174523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b5bbaaacb41f2643b669e0491ac56dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::shipMenu2
 --- !u!1 &337642530
 GameObject:
   m_ObjectHideFlags: 0
@@ -791,8 +804,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 550383196}
-        m_TargetAssemblyTypeName: shipMenu, Assembly-CSharp
+      - m_Target: {fileID: 550383197}
+        m_TargetAssemblyTypeName: shipMenu2, Assembly-CSharp
         m_MethodName: shipSelectConfirm
         m_Mode: 1
         m_Arguments:
@@ -923,18 +936,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1428736747}
-        m_TargetAssemblyTypeName: shipMenu2, Assembly-CSharp
-        m_MethodName: ship2Select
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 137174523}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -963,6 +964,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1428736747}
+        m_TargetAssemblyTypeName: shipMenu2, Assembly-CSharp
+        m_MethodName: ship2Select
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1213,6 +1226,7 @@ GameObject:
   m_Component:
   - component: {fileID: 550383195}
   - component: {fileID: 550383196}
+  - component: {fileID: 550383197}
   m_Layer: 0
   m_Name: LightshipConfirm
   m_TagString: Untagged
@@ -1245,11 +1259,23 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 550383194}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46f6855dcbb45b34e9267ab4c4c30836, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &550383197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 550383194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b5bbaaacb41f2643b669e0491ac56dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::shipMenu2
 --- !u!1 &613897175
 GameObject:
   m_ObjectHideFlags: 0
@@ -1309,8 +1335,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: SHIP SELECT
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1532,8 +1558,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1620,6 +1646,7 @@ GameObject:
   m_Component:
   - component: {fileID: 675543448}
   - component: {fileID: 675543449}
+  - component: {fileID: 675543450}
   m_Layer: 0
   m_Name: HeavyshipConfirm
   m_TagString: Untagged
@@ -1652,11 +1679,23 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 675543447}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46f6855dcbb45b34e9267ab4c4c30836, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &675543450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 675543447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b5bbaaacb41f2643b669e0491ac56dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::shipMenu2
 --- !u!1001 &777144689
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1798,8 +1837,8 @@ MonoBehaviour:
 
     Special Abilities: Mines, Torpedoes'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 0}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1935,8 +1974,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: CONFIRM
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 0}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2212,12 +2251,12 @@ MonoBehaviour:
     Large
     Missiles: 4
 
-    Special Abilities: Helicopter, Ammo Restock
+    Special Abilities: Attack Helicopter
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 0}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2459,8 +2498,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PLAYER TWO SELECT
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2670,8 +2709,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 675543449}
-        m_TargetAssemblyTypeName: shipMenu, Assembly-CSharp
+      - m_Target: {fileID: 675543450}
+        m_TargetAssemblyTypeName: shipMenu2, Assembly-CSharp
         m_MethodName: shipSelectConfirm
         m_Mode: 1
         m_Arguments:
@@ -2781,8 +2820,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 0}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2918,8 +2957,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: CONFIRM
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 0}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3192,18 +3231,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1428736747}
-        m_TargetAssemblyTypeName: shipMenu2, Assembly-CSharp
-        m_MethodName: ship3Select
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 675543447}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -3232,6 +3259,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1428736747}
+        m_TargetAssemblyTypeName: shipMenu2, Assembly-CSharp
+        m_MethodName: ship3Select
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -3339,7 +3378,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 1703839192}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &1675997877
@@ -3449,7 +3488,7 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 550383194}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
@@ -3586,8 +3625,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 0}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3730,12 +3769,12 @@ MonoBehaviour:
     Large Missiles:
     2
 
-    Special Abilities: Helicopter
+    Special Abilities: Attack Helicopter
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: abf392022998f2c41b4569415fac3be0, type: 2}
-  m_sharedMaterial: {fileID: -6230694124807144614, guid: abf392022998f2c41b4569415fac3be0, type: 2}
+  m_fontAsset: {fileID: 0}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

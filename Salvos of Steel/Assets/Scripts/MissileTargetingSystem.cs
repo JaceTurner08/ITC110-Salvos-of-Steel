@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.Audio;
 
 public class MissileTargetingSystem : MonoBehaviour
 {
@@ -30,6 +31,12 @@ public class MissileTargetingSystem : MonoBehaviour
     [Header("Targeting UI")]
     public Vector2 uiPosition = new Vector2(20f, 100f);
 
+    [Header("Missile Audio")]
+    public AudioClip bigMissileLaunchSound;
+    public AudioClip smallMissileLaunchSound;
+    public AudioClip targetLockSound;
+    public AudioMixerGroup missileMixerGroup;
+
     private int bigMissilesRemaining;
     private int smallMissilesRemaining;
 
@@ -45,12 +52,20 @@ public class MissileTargetingSystem : MonoBehaviour
 
     private Camera mainCamera;
 
+    private AudioSource lockOnAudioSource;
+
     void Start()
     {
         mainCamera = Camera.main;
 
         bigMissilesRemaining = maxBigMissileAmmo;
         smallMissilesRemaining = maxSmallMissileAmmo;
+
+        lockOnAudioSource = gameObject.AddComponent<AudioSource>();
+
+        lockOnAudioSource.playOnAwake = false;
+        lockOnAudioSource.spatialBlend = 0f;
+        lockOnAudioSource.volume = 1f;
     }
 
     void Update()
@@ -130,6 +145,11 @@ public class MissileTargetingSystem : MonoBehaviour
             currentTarget = newTarget;
             currentLockTime = 0f;
             targetLocked = false;
+
+            if (targetLockSound != null && lockOnAudioSource != null)
+            {
+                lockOnAudioSource.PlayOneShot(targetLockSound);
+            }
         }
 
         if (!targetLocked)
@@ -166,11 +186,7 @@ public class MissileTargetingSystem : MonoBehaviour
             return;
         }
 
-        FireMissile(
-            bigMissilePrefab,
-            bigMissileDamage,
-            true
-        );
+        FireMissile(bigMissilePrefab, bigMissileDamage, true, bigMissileLaunchSound);
 
         bigMissilesRemaining--;
 
@@ -196,11 +212,7 @@ public class MissileTargetingSystem : MonoBehaviour
             return;
         }
 
-        FireMissile(
-            smallMissilePrefab,
-            smallMissileDamage,
-            true
-        );
+        FireMissile(smallMissilePrefab, smallMissileDamage, true, smallMissileLaunchSound);
 
         smallMissilesRemaining--;
 
@@ -211,22 +223,16 @@ public class MissileTargetingSystem : MonoBehaviour
         }
     }
 
-    void FireMissile(
-        GameObject missilePrefab,
-        float damage,
-        bool allowHelicopterDamage = false)
+    void FireMissile(GameObject missilePrefab, float damage, bool allowHelicopterDamage = false, AudioClip launchSound = null)
     {
         if (currentTarget == null)
+        {
             return;
+        }
 
-        GameObject missile = Instantiate(
-            missilePrefab,
-            missileLaunchPoint.position,
-            missileLaunchPoint.rotation
-        );
+        GameObject missile = Instantiate(missilePrefab, missileLaunchPoint.position, missileLaunchPoint.rotation);
 
-        MissileProjectile projectile =
-            missile.GetComponentInChildren<MissileProjectile>();
+        MissileProjectile projectile = missile.GetComponentInChildren<MissileProjectile>();
 
         if (projectile == null)
         {
@@ -239,12 +245,12 @@ public class MissileTargetingSystem : MonoBehaviour
             return;
         }
 
-        projectile.SetTarget(
-            currentTarget,
-            damage,
-            allowHelicopterDamage,
-            false
-        );
+        projectile.SetTarget(currentTarget, damage, allowHelicopterDamage, false);
+
+        if (GameAudioManager.Instance != null)
+        {
+            GameAudioManager.Instance.PlaySound(launchSound, missileMixerGroup);
+        }
 
         Debug.Log(
             "Fired " + missilePrefab.name +

@@ -7,24 +7,28 @@ public class shipMenu : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
     }
+
     public void ship1Select()
     {
+        MatchSetup.Player1Ship = ShipType.Light;
         Debug.Log("P1 selects light ship.");
-        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-    }
-    public void ship2Select()
-    {
-        Debug.Log("P1 selects medium ship.");
-        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-    }
-    public void ship3Select()
-    {
-        Debug.Log("P1 selects heavy ship.");
-        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
-    public void shipSelectConfirm() 
+    public void ship2Select()
     {
+        MatchSetup.Player1Ship = ShipType.Medium;
+        Debug.Log("P1 selects medium ship.");
+    }
+
+    public void ship3Select()
+    {
+        MatchSetup.Player1Ship = ShipType.Heavy;
+        Debug.Log("P1 selects heavy ship.");
+    }
+
+    public void shipSelectConfirm()
+    {
+        Debug.Log("P1 confirmed ship: " + MatchSetup.Player1Ship);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 }

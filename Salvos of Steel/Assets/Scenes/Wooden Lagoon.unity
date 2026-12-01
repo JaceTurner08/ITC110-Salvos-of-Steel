@@ -453,6 +453,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2436230956635030105, guid: 23b05e2870e29bb458b788b516ad242f, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2889139050543097342, guid: 23b05e2870e29bb458b788b516ad242f, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1292,10 +1296,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1881200737041287891, guid: 23b05e2870e29bb458b788b516ad242f, type: 3}
-      propertyPath: chaffEffectPrefab
-      value: 
-      objectReference: {fileID: 6106225354619061172, guid: 3a2e4a2ec9d0fd843a620cddaaae7db0, type: 3}
     - target: {fileID: 3318767444182290298, guid: 23b05e2870e29bb458b788b516ad242f, type: 3}
       propertyPath: m_Name
       value: Heavy Ship Variant
@@ -1340,6 +1340,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6987102829937751803, guid: 23b05e2870e29bb458b788b516ad242f, type: 3}
+      propertyPath: targetLockSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 09134f35c0d1a9f45b875d36d31c5656, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3402,7 +3406,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1748800957}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13c2c7f94f79ae84b8062756e0be614f, type: 3}
   m_Name: 

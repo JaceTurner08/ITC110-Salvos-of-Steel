@@ -1333,6 +1333,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2748072926994292640, guid: ca7f91c2b22a4c744a8efbf568864066, type: 3}
+      propertyPath: targetLockSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a7871914075d213449fa9f8d9d0139e6, type: 3}
+    - target: {fileID: 2748072926994292640, guid: ca7f91c2b22a4c744a8efbf568864066, type: 3}
+      propertyPath: missileMixerGroup
+      value: 
+      objectReference: {fileID: -2982342161873432657, guid: fe841c688689bad4ab914b3ab8f93c9f, type: 2}
+    - target: {fileID: 2748072926994292640, guid: ca7f91c2b22a4c744a8efbf568864066, type: 3}
+      propertyPath: bigMissileLaunchSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 7a4bf829d92df704aa7bf4291e450b3f, type: 3}
+    - target: {fileID: 2748072926994292640, guid: ca7f91c2b22a4c744a8efbf568864066, type: 3}
+      propertyPath: smallMissileLaunchSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c8978173a209d9641a81e022689ee1e5, type: 3}
     - target: {fileID: 5335309455288509051, guid: ca7f91c2b22a4c744a8efbf568864066, type: 3}
       propertyPath: m_Name
       value: Medium Ship

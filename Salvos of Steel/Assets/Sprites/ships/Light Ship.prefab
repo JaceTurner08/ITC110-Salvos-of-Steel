@@ -369,6 +369,10 @@ MonoBehaviour:
   smallMissileDamage: 4500
   smallMissileReloadTime: 5
   uiPosition: {x: 20, y: 100}
+  bigMissileLaunchSound: {fileID: 8300000, guid: 7a4bf829d92df704aa7bf4291e450b3f, type: 3}
+  smallMissileLaunchSound: {fileID: 8300000, guid: c8978173a209d9641a81e022689ee1e5, type: 3}
+  targetLockSound: {fileID: 8300000, guid: a7871914075d213449fa9f8d9d0139e6, type: 3}
+  missileMixerGroup: {fileID: -2982342161873432657, guid: fe841c688689bad4ab914b3ab8f93c9f, type: 2}
 --- !u!70 &5523968720746702630
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

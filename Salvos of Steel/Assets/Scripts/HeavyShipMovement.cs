@@ -21,6 +21,13 @@ public class HeavyShipMovement : MonoBehaviour
     public float fuelBoostMultiplier = 1.35f;
     public float fuelBoostDuration = 10f;
 
+    [Header("Controller Settings")]
+    [Range(0f, 1f)]
+    public float controllerDeadzone = 0.2f;
+
+    [Header("Player Assignment")]
+    public int playerNumber = 1;
+
     private Rigidbody2D rb;
     private PowerupInventory inventory;
 
@@ -33,16 +40,30 @@ public class HeavyShipMovement : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-
         inventory = GetComponent<PowerupInventory>();
+
+        Debug.Log(gameObject.name + " | Player Number: " + playerNumber);
+        Debug.Log("Gamepads detected: " + Gamepad.all.Count);
+
+        foreach (Gamepad pad in Gamepad.all)
+        {
+            Debug.Log("Detected Controller: " + pad.name);
+        }
     }
 
     void Update()
     {
-        // Press 1 to activate Emergency Fuel.
+        // Keyboard: press 1 or Numpad 1 for Emergency Fuel.
         if (Keyboard.current != null &&
             (Keyboard.current.digit1Key.wasPressedThisFrame ||
              Keyboard.current.numpad1Key.wasPressedThisFrame))
+        {
+            ActivateEmergencyFuel();
+        }
+
+        // Controller: press Triangle for Emergency Fuel.
+        if (Gamepad.current != null &&
+            Gamepad.current.buttonNorth.wasPressedThisFrame)
         {
             ActivateEmergencyFuel();
         }
@@ -87,21 +108,55 @@ public class HeavyShipMovement : MonoBehaviour
         bool reversePressed = false;
         float turnInput = 0f;
 
-        if (Keyboard.current != null)
+        // PLAYER 1 — KEYBOARD ONLY
+        if (playerNumber == 1 && Keyboard.current != null)
         {
             forwardPressed = Keyboard.current.wKey.isPressed;
             reversePressed = Keyboard.current.sKey.isPressed;
 
             if (Keyboard.current.aKey.isPressed)
-            {
                 turnInput = -1f;
-            }
 
             if (Keyboard.current.dKey.isPressed)
-            {
                 turnInput = 1f;
-            }
         }
+
+        // PLAYER 2 — CONTROLLER ONLY
+        if (playerNumber == 2 && Gamepad.current != null)
+        {
+            Gamepad pad = Gamepad.current;
+
+            // Left stick movement
+            float stickY = pad.leftStick.y.ReadValue();
+            float stickX = pad.leftStick.x.ReadValue();
+
+            if (stickY > 0.2f)
+                forwardPressed = true;
+            else if (stickY < -0.2f)
+                reversePressed = true;
+
+            if (stickX < -0.2f)
+                turnInput = -1f;
+            else if (stickX > 0.2f)
+                turnInput = 1f;
+
+            // D-pad alternative movement
+            if (pad.dpad.up.isPressed)
+                forwardPressed = true;
+
+            if (pad.dpad.down.isPressed)
+                reversePressed = true;
+
+            if (pad.dpad.left.isPressed)
+                turnInput = -1f;
+
+            if (pad.dpad.right.isPressed)
+                turnInput = 1f;
+        }
+
+        // Prevent combined keyboard/controller steering
+        // from exceeding normal steering input.
+        turnInput = Mathf.Clamp(turnInput, -1f, 1f);
 
         // Determine movement performance.
         float performanceMultiplier =
@@ -119,7 +174,7 @@ public class HeavyShipMovement : MonoBehaviour
         float boostedTurnSpeed =
             turnSpeed * performanceMultiplier;
 
-        // W accelerates forward; S accelerates backward.
+        // Accelerate forward or backward.
         if (forwardPressed && !reversePressed)
         {
             currentSpeed +=
@@ -160,7 +215,7 @@ public class HeavyShipMovement : MonoBehaviour
             }
         }
 
-        // Turn gradually while A or D is held.
+        // Turn using keyboard or controller.
         float turnAmount =
             -turnInput * boostedTurnSpeed * Time.fixedDeltaTime;
 

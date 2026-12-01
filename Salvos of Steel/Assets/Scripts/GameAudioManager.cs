@@ -57,15 +57,11 @@ public class GameAudioManager : MonoBehaviour
     private void PlayMusicForCurrentScene()
     {
         string sceneName = SceneManager.GetActiveScene().name;
-
         AudioClip clipToPlay = null;
 
+        // Battle maps use their own music.
         switch (sceneName)
         {
-            case "menu":
-                clipToPlay = menuMusic;
-                break;
-
             case "0":
                 clipToPlay = tropicalMadnessMusic;
                 break;
@@ -77,10 +73,14 @@ public class GameAudioManager : MonoBehaviour
             case "Wooden Lagoon":
                 clipToPlay = woodenLagoonMusic;
                 break;
+
+            default:
+                // Main menu, P1 selection, P2 selection,
+                // and map selection all use menu music.
+                clipToPlay = menuMusic;
+                break;
         }
 
-        // Stop this manager's music in unassigned scenes.
-        // This leaves the ship-selection scenes alone.
         if (clipToPlay == null)
         {
             musicSource.Stop();
@@ -88,7 +88,7 @@ public class GameAudioManager : MonoBehaviour
             return;
         }
 
-        // Avoid restarting the same soundtrack.
+        // If the same music is already playing, do not restart it.
         if (musicSource.clip == clipToPlay && musicSource.isPlaying)
             return;
 

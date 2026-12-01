@@ -1152,7 +1152,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 532598114}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
@@ -1749,7 +1749,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameAudioManager
   audioMixer: {fileID: 24100000, guid: fe841c688689bad4ab914b3ab8f93c9f, type: 2}
-  menuMusic: {fileID: 8300000, guid: 30e121bebaa84204ea6e8bea6bd72a48, type: 3}
+  menuMusic: {fileID: 8300000, guid: ee5c2f320c993ac4bafd94f1a8d8ac89, type: 3}
   tropicalMadnessMusic: {fileID: 8300000, guid: d854bf6816ed9c14fbdd81881121999a, type: 3}
   icebergQuartersMusic: {fileID: 8300000, guid: dc3a8c885c39bde4fb9b77699919a567, type: 3}
   woodenLagoonMusic: {fileID: 8300000, guid: 95928412efa3f1041a36c392512127b1, type: 3}
