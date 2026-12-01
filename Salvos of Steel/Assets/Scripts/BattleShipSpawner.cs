@@ -11,6 +11,9 @@ public class BattleShipSpawner : MonoBehaviour
     public Transform player1SpawnPoint;
     public Transform player2SpawnPoint;
 
+    [Header("Player 2 Cursor")]
+    public Player2CursorController player2Cursor;
+
     private void Start()
     {
         SpawnPlayers();
@@ -21,11 +24,18 @@ public class BattleShipSpawner : MonoBehaviour
         // Spawn Player 1
         GameObject player1Ship = GetShipPrefab(MatchSetup.Player1Ship);
 
+        GameObject spawnedPlayer1 = null;
+
         if (player1Ship != null && player1SpawnPoint != null)
         {
-            GameObject spawnedPlayer1 = Instantiate(player1Ship, player1SpawnPoint.position, player1SpawnPoint.rotation);
+            spawnedPlayer1 = Instantiate(
+                player1Ship,
+                player1SpawnPoint.position,
+                player1SpawnPoint.rotation
+            );
 
-            HeavyShipMovement movement1 = spawnedPlayer1.GetComponent<HeavyShipMovement>();
+            HeavyShipMovement movement1 =
+                spawnedPlayer1.GetComponent<HeavyShipMovement>();
 
             if (movement1 != null)
                 movement1.playerNumber = 1;
@@ -48,12 +58,14 @@ public class BattleShipSpawner : MonoBehaviour
                 player2SpawnPoint.rotation
             );
 
-            HeavyShipMovement movement2 = spawnedPlayer2.GetComponent<HeavyShipMovement>();
+            HeavyShipMovement movement2 =
+                spawnedPlayer2.GetComponent<HeavyShipMovement>();
 
             if (movement2 != null)
             {
                 movement2.playerNumber = 2;
-                Debug.Log("Player 2 assigned player number: " + movement2.playerNumber);
+                Debug.Log("Player 2 assigned player number: " +
+                    movement2.playerNumber);
             }
 
             Debug.Log("Player 2 spawned as: " + MatchSetup.Player2Ship);
@@ -61,6 +73,19 @@ public class BattleShipSpawner : MonoBehaviour
         else
         {
             Debug.LogError("Player 2 ship prefab or spawn point is missing!");
+        }
+
+        // Connect Player 2's cursor to Player 1's ship.
+        if (player2Cursor != null && spawnedPlayer1 != null)
+        {
+            player2Cursor.SetPlayer1Target(spawnedPlayer1.transform);
+            Debug.Log("Player 2 cursor connected to Player 1.");
+        }
+        else
+        {
+            Debug.LogWarning(
+                "Player 2 cursor or Player 1 ship reference is missing!"
+            );
         }
     }
 
