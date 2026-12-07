@@ -2,14 +2,17 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerHealth))]
+[RequireComponent(typeof(PowerupInventory))]
 public class ShipRepairSystem : MonoBehaviour
 {
     [Header("Repair Settings")]
     public float repairDuration = 10f;
     public float repairPercentage = 0.30f;
-    public float cooldownDuration = 5f;
+    public float cooldownDuration = 15f;
 
     private PlayerHealth playerHealth;
+    private HeavyShipMovement shipMovement;
+    private PowerupInventory inventory;
 
     private bool isRepairing = false;
     private bool isOnCooldown = false;
@@ -23,19 +26,21 @@ public class ShipRepairSystem : MonoBehaviour
     void Awake()
     {
         playerHealth = GetComponent<PlayerHealth>();
+        shipMovement = GetComponent<HeavyShipMovement>();
+        inventory = GetComponent<PowerupInventory>();
+
+        if (shipMovement == null)
+        {
+            Debug.LogError("ShipRepairSystem cannot find HeavyShipMovement!");
+        }
     }
 
     void Update()
     {
-        if (Keyboard.current == null)
+        if (shipMovement == null)
             return;
 
-        if (isRepairing)
-        {
-            UpdateRepair();
-            return;
-        }
-
+        // Handle cooldown for both players.
         if (isOnCooldown)
         {
             cooldownTimer -= Time.deltaTime;
@@ -45,15 +50,51 @@ public class ShipRepairSystem : MonoBehaviour
                 cooldownTimer = 0f;
                 isOnCooldown = false;
 
-                Debug.Log("REPAIR SYSTEM READY!");
+                Debug.Log("PLAYER " + shipMovement.playerNumber +
+                          " REPAIR SYSTEM READY!");
             }
 
             return;
         }
 
-        if (Keyboard.current.rKey.wasPressedThisFrame)
+        // PLAYER 1: Keyboard R
+        if (shipMovement.playerNumber == 1)
         {
-            ActivateRepair();
+            if (isRepairing)
+            {
+                UpdateRepair();
+                return;
+            }
+
+            if (Keyboard.current != null &&
+                Keyboard.current.rKey.wasPressedThisFrame)
+            {
+                ActivateRepair();
+            }
+        }
+
+        // PLAYER 2: Hold controller LEFT TRIGGER
+        else if (shipMovement.playerNumber == 2)
+        {
+            bool triggerHeld =
+                Gamepad.current != null &&
+                Gamepad.current.leftTrigger.ReadValue() > 0.5f;
+
+            if (triggerHeld)
+            {
+                if (!isRepairing)
+                    ActivateRepair();
+
+                if (isRepairing)
+                    UpdateRepair();
+            }
+            else if (isRepairing)
+            {
+                isRepairing = false;
+                inventory.StopRepairLoop();
+
+                Debug.Log("PLAYER 2 REPAIR STOPPED!");
+            }
         }
     }
 
@@ -71,7 +112,6 @@ public class ShipRepairSystem : MonoBehaviour
         totalRepairAmount =
             playerHealth.maxHealth * repairPercentage;
 
-        // Do not repair beyond maximum health.
         totalRepairAmount = Mathf.Min(
             totalRepairAmount,
             playerHealth.maxHealth - playerHealth.currentHealth
@@ -79,7 +119,11 @@ public class ShipRepairSystem : MonoBehaviour
 
         repairAmountApplied = 0f;
 
-        Debug.Log("SHIP REPAIR ACTIVATED!");
+        // Start looping repair sound.
+        inventory.StartRepairLoop();
+
+        Debug.Log("PLAYER " + shipMovement.playerNumber +
+                  " SHIP REPAIR ACTIVATED!");
     }
 
     void UpdateRepair()
@@ -119,43 +163,20 @@ public class ShipRepairSystem : MonoBehaviour
             );
 
             isRepairing = false;
+            inventory.StopRepairLoop();
+
             isOnCooldown = true;
             cooldownTimer = cooldownDuration;
 
-            Debug.Log("REPAIR COMPLETE! 5 SECOND COOLDOWN STARTED!");
+            Debug.Log("PLAYER " + shipMovement.playerNumber +
+                      " REPAIR COMPLETE! " +
+                      cooldownDuration + " SECOND COOLDOWN STARTED!");
         }
     }
 
-    void OnGUI()
+    private void OnDisable()
     {
-        GUIStyle style = new GUIStyle(GUI.skin.label);
-        style.fontSize = 16;
-        style.fontStyle = FontStyle.Bold;
-        style.normal.textColor = Color.white;
-
-        string message;
-
-        if (isRepairing)
-        {
-            message = "REPAIRING: " +
-                      Mathf.Max(0f, repairTimer).ToString("F1") +
-                      "s";
-        }
-        else if (isOnCooldown)
-        {
-            message = "REPAIR COOLDOWN: " +
-                      cooldownTimer.ToString("F1") +
-                      "s";
-        }
-        else
-        {
-            message = "REPAIR READY [R]";
-        }
-
-        GUI.Label(
-            new Rect(20f, 280f, 350f, 30f),
-            message,
-            style
-        );
+        if (inventory != null)
+            inventory.StopRepairLoop();
     }
 }

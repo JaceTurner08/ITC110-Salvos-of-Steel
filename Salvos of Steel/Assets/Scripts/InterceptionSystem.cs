@@ -13,17 +13,18 @@ public class InterceptionSystem : MonoBehaviour
     public Transform playerTarget;
 
     private Camera mainCamera;
-
     private PowerupInventory inventory;
+    private HeavyShipMovement shipMovement;
+    private Player2CursorController player2Cursor;
 
     private bool interceptionActive = false;
-
     private float activationTimer = 0f;
     private float cooldownTimer = 0f;
 
     void Awake()
     {
         inventory = GetComponent<PowerupInventory>();
+        shipMovement = GetComponent<HeavyShipMovement>();
     }
 
     void Start()
@@ -31,24 +32,20 @@ public class InterceptionSystem : MonoBehaviour
         mainCamera = Camera.main;
 
         if (playerTarget == null)
-        {
             playerTarget = transform;
-        }
+
+        if (shipMovement != null && shipMovement.playerNumber == 2)
+            player2Cursor = FindAnyObjectByType<Player2CursorController>();
     }
 
     void Update()
     {
-        if (Keyboard.current == null || Mouse.current == null)
-            return;
-
-        // Update cooldown.
         if (cooldownTimer > 0f)
         {
             cooldownTimer -= Time.deltaTime;
             cooldownTimer = Mathf.Max(0f, cooldownTimer);
         }
 
-        // Update the two-second interception window.
         if (interceptionActive)
         {
             activationTimer -= Time.deltaTime;
@@ -57,23 +54,54 @@ public class InterceptionSystem : MonoBehaviour
             {
                 interceptionActive = false;
                 activationTimer = 0f;
-
                 Debug.Log("INTERCEPTION WINDOW CLOSED!");
             }
         }
 
-        // Press 4 to activate.
-        if (Keyboard.current.digit4Key.wasPressedThisFrame ||
-            Keyboard.current.numpad4Key.wasPressedThisFrame)
+        if (shipMovement == null)
+            return;
+
+        // PLAYER 1 — KEYBOARD AND MOUSE
+        if (shipMovement.playerNumber == 1)
         {
-            ActivateInterception();
+            if (Keyboard.current == null)
+                return;
+
+            if (Keyboard.current.digit4Key.wasPressedThisFrame ||
+                Keyboard.current.numpad4Key.wasPressedThisFrame)
+            {
+                ActivateInterception();
+            }
+
+            if (interceptionActive &&
+                Mouse.current != null &&
+                Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                TryInterceptMissileAtPosition(GetMouseWorldPosition());
+            }
         }
 
-        // Click an incoming missile during the active window.
-        if (interceptionActive &&
-            Mouse.current.leftButton.wasPressedThisFrame)
+        // PLAYER 2 — CONTROLLER
+        if (shipMovement.playerNumber == 2 && Gamepad.current != null)
         {
-            TryInterceptMissile();
+            Gamepad pad = Gamepad.current;
+
+            // Triangle activates interception.
+            if (pad.buttonNorth.wasPressedThisFrame)
+            {
+                ActivateInterception();
+            }
+
+            // Left bumper intercepts the missile under the cursor.
+            if (interceptionActive && pad.leftShoulder.wasPressedThisFrame)
+            {
+                if (player2Cursor != null)
+                {
+                    TryInterceptMissileAtPosition(
+                        player2Cursor.transform.position
+                    );
+                }
+            }
         }
     }
 
@@ -91,11 +119,9 @@ public class InterceptionSystem : MonoBehaviour
                 "INTERCEPTION SYSTEM RECHARGING: " +
                 cooldownTimer.ToString("F1") + "s"
             );
-
             return;
         }
 
-        // Check and consume an Interception charge.
         if (!inventory.UseInterception())
         {
             Debug.Log("NO INTERCEPTION POWERUPS AVAILABLE!");
@@ -104,30 +130,29 @@ public class InterceptionSystem : MonoBehaviour
 
         interceptionActive = true;
         activationTimer = activationWindow;
-
         cooldownTimer = cooldownDuration;
 
-        Debug.Log("INTERCEPTION ACTIVATED! 2 SECONDS!");
+        Debug.Log("INTERCEPTION ACTIVATED!");
     }
 
-
-    void TryInterceptMissile()
+    Vector2 GetMouseWorldPosition()
     {
         if (mainCamera == null)
             mainCamera = Camera.main;
 
-        if (mainCamera == null)
-            return;
+        if (mainCamera == null || Mouse.current == null)
+            return Vector2.zero;
 
-        Vector2 mousePosition =
-            Mouse.current.position.ReadValue();
-
+        Vector3 mousePosition = Mouse.current.position.ReadValue();
         Vector3 worldPosition =
             mainCamera.ScreenToWorldPoint(mousePosition);
 
-        Collider2D[] hits = Physics2D.OverlapPointAll(
-            new Vector2(worldPosition.x, worldPosition.y)
-        );
+        return new Vector2(worldPosition.x, worldPosition.y);
+    }
+
+    void TryInterceptMissileAtPosition(Vector2 worldPosition)
+    {
+        Collider2D[] hits = Physics2D.OverlapPointAll(worldPosition);
 
         int interceptedCount = 0;
 
@@ -139,57 +164,23 @@ public class InterceptionSystem : MonoBehaviour
             if (missile == null)
                 continue;
 
-            // Only intercept missiles targeting the player.
             if (!missile.IsTargeting(playerTarget))
                 continue;
 
-            // Permanently disable this missile's homing.
             missile.PermanentlyDisableGuidance();
-
             interceptedCount++;
         }
 
         if (interceptedCount > 0)
         {
             Debug.Log(
-                "INTERCEPTED " + interceptedCount + " ENEMY MISSILE(S)!"
+                "INTERCEPTED " + interceptedCount +
+                " ENEMY MISSILE(S)!"
             );
         }
         else
         {
             Debug.Log("NO INCOMING ENEMY MISSILES SELECTED!");
         }
-    }
-
-
-    void OnGUI()
-    {
-        GUIStyle style = new GUIStyle(GUI.skin.label);
-        style.fontSize = 15;
-        style.fontStyle = FontStyle.Bold;
-        style.normal.textColor = Color.white;
-
-        string message;
-
-        if (interceptionActive)
-        {
-            message = "INTERCEPTION ACTIVE: " +
-                      activationTimer.ToString("F1") + "s";
-        }
-        else if (cooldownTimer > 0f)
-        {
-            message = "INTERCEPTION RECHARGING: " +
-                      cooldownTimer.ToString("F1") + "s";
-        }
-        else
-        {
-            message = "INTERCEPTION READY [4]";
-        }
-
-        GUI.Label(
-            new Rect(20f, 250f, 350f, 25f),
-            message,
-            style
-        );
     }
 }

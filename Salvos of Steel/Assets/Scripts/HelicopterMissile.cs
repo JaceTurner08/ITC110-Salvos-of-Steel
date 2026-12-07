@@ -53,15 +53,25 @@ public class HelicopterMissile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (target == null)
+            return;
+
         EnemyHealth enemy =
             other.GetComponentInParent<EnemyHealth>();
 
-        if (enemy != null)
+        if (enemy != null && enemy.transform == target)
         {
-            // Damage the enemy.
             enemy.TakeDamage(damage);
+            Destroy(gameObject);
+            return;
+        }
 
-            // Destroy the missile immediately.
+        PlayerHealth player =
+            other.GetComponentInParent<PlayerHealth>();
+
+        if (player != null && player.transform == target)
+        {
+            player.TakeDamage(Mathf.RoundToInt(damage));
             Destroy(gameObject);
         }
     }

@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(AudioSource))]
 public class HelicopterController : MonoBehaviour
 {
     [Header("Movement")]
@@ -20,15 +21,28 @@ public class HelicopterController : MonoBehaviour
     public float desiredDistance = 5f;
     public float distanceTolerance = 0.5f;
 
+    [Header("Helicopter Audio")]
+    public AudioClip helicopterEngineSound;
+    public AudioClip helicopterMissileSound;
+    [Range(0f, 1f)]
+    public float engineVolume = 0.5f;
+    [Range(0f, 1f)]
+    public float missileVolume = 1f;
+
     private int missilesRemaining;
     private float fireTimer;
+    private float searchTimer;
 
     private Rigidbody2D rb;
     private Transform owner;
-    private EnemyHealth currentTarget;
+    private Transform currentTarget;
+
+    private AudioSource engineAudioSource;
+    private AudioSource missileAudioSource;
+
+    public Transform Owner => owner;
 
     private bool returning;
-    private float searchTimer;
 
     public void Initialize(Transform playerShip)
     {
@@ -39,6 +53,27 @@ public class HelicopterController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         missilesRemaining = maxMissiles;
+
+        // Engine audio source.
+        engineAudioSource = GetComponent<AudioSource>();
+        engineAudioSource.playOnAwake = false;
+        engineAudioSource.loop = true;
+        engineAudioSource.spatialBlend = 0f;
+        engineAudioSource.volume = engineVolume;
+
+        // Separate missile audio source.
+        missileAudioSource = gameObject.AddComponent<AudioSource>();
+        missileAudioSource.playOnAwake = false;
+        missileAudioSource.loop = false;
+        missileAudioSource.spatialBlend = 0f;
+        missileAudioSource.volume = missileVolume;
+
+        // Start helicopter engine sound.
+        if (helicopterEngineSound != null)
+        {
+            engineAudioSource.clip = helicopterEngineSound;
+            engineAudioSource.Play();
+        }
     }
 
     void Update()
@@ -48,36 +83,31 @@ public class HelicopterController : MonoBehaviour
 
         searchTimer -= Time.deltaTime;
 
-        if (searchTimer <= 0f)
+        if (searchTimer <= 0f || currentTarget == null)
         {
-            FindNearestEnemy();
+            FindNearestTarget();
             searchTimer = targetSearchInterval;
         }
 
-        if (currentTarget == null)
-            FindNearestEnemy();
+        if (currentTarget == null || missilesRemaining <= 0)
+            return;
 
-        if (currentTarget != null && missilesRemaining > 0)
+        float distance = Vector2.Distance(
+            transform.position,
+            currentTarget.position
+        );
+
+        bool inFiringRange =
+            Mathf.Abs(distance - desiredDistance) <= distanceTolerance;
+
+        if (inFiringRange)
         {
-            float distance = Vector2.Distance(
-                transform.position,
-                currentTarget.transform.position
-            );
+            fireTimer -= Time.deltaTime;
 
-            bool inFiringRange =
-                Mathf.Abs(distance - desiredDistance) <= distanceTolerance;
-
-            if (inFiringRange)
+            if (fireTimer <= 0f)
             {
-                fireTimer -= Time.deltaTime;
-
-                if (fireTimer <= 0f)
-                {
-                    Debug.Log("HELICOPTER FIRING!");
-
-                    FireMissile();
-                    fireTimer = missileFireRate;
-                }
+                FireMissile();
+                fireTimer = missileFireRate;
             }
         }
     }
@@ -92,7 +122,7 @@ public class HelicopterController : MonoBehaviour
 
         if (currentTarget != null)
         {
-            MaintainDistance(currentTarget.transform.position);
+            MaintainDistance(currentTarget.position);
         }
     }
 
@@ -106,7 +136,6 @@ public class HelicopterController : MonoBehaviour
 
         direction.Normalize();
 
-        // Face the enemy.
         float targetAngle =
             Mathf.Atan2(direction.y, direction.x) *
             Mathf.Rad2Deg - 90f;
@@ -119,21 +148,10 @@ public class HelicopterController : MonoBehaviour
 
         rb.MoveRotation(newAngle);
 
-        // Calculate the preferred position away from the enemy.
         Vector2 desiredPosition =
             destination - direction * desiredDistance;
 
-        // Move closer if too far away.
-        if (distance > desiredDistance + distanceTolerance)
-        {
-            rb.MovePosition(Vector2.MoveTowards(
-                rb.position,
-                desiredPosition,
-                moveSpeed * Time.fixedDeltaTime
-            ));
-        }
-        // Move away if too close.
-        else if (distance < desiredDistance - distanceTolerance)
+        if (Mathf.Abs(distance - desiredDistance) > distanceTolerance)
         {
             rb.MovePosition(Vector2.MoveTowards(
                 rb.position,
@@ -143,34 +161,50 @@ public class HelicopterController : MonoBehaviour
         }
     }
 
-    void FindNearestEnemy()
+    void FindNearestTarget()
     {
-        EnemyHealth[] enemies =
-            FindObjectsByType<EnemyHealth>(
-                FindObjectsSortMode.None
-            );
-
-        EnemyHealth nearestEnemy = null;
+        currentTarget = null;
         float nearestDistance = Mathf.Infinity;
+
+        EnemyHealth[] enemies =
+            FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None);
 
         foreach (EnemyHealth enemy in enemies)
         {
             if (enemy == null)
                 continue;
 
-            float distance = Vector2.Distance(
-                transform.position,
-                enemy.transform.position
-            );
-
-            if (distance < nearestDistance)
-            {
-                nearestDistance = distance;
-                nearestEnemy = enemy;
-            }
+            CheckTarget(enemy.transform, ref nearestDistance);
         }
 
-        currentTarget = nearestEnemy;
+        PlayerHealth[] players =
+            FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None);
+
+        foreach (PlayerHealth player in players)
+        {
+            if (player == null)
+                continue;
+
+            if (owner != null &&
+                player.transform.root == owner.root)
+                continue;
+
+            CheckTarget(player.transform, ref nearestDistance);
+        }
+    }
+
+    void CheckTarget(Transform candidate, ref float nearestDistance)
+    {
+        float distance = Vector2.Distance(
+            transform.position,
+            candidate.position
+        );
+
+        if (distance < nearestDistance)
+        {
+            nearestDistance = distance;
+            currentTarget = candidate;
+        }
     }
 
     void FireMissile()
@@ -186,35 +220,45 @@ public class HelicopterController : MonoBehaviour
         if (currentTarget == null)
             return;
 
-        GameObject missile = Instantiate(missilePrefab, missileLaunchPoint.position, missileLaunchPoint.rotation);
-
-        Debug.Log("Helicopter missile launched from: " + missileLaunchPoint.position);
+        GameObject missile = Instantiate(
+            missilePrefab,
+            missileLaunchPoint.position,
+            missileLaunchPoint.rotation
+        );
 
         HelicopterMissile projectile =
             missile.GetComponent<HelicopterMissile>();
 
-        if (projectile != null)
-        {
-            projectile.SetTarget(currentTarget.transform);
-            missilesRemaining--;
-
-            Debug.Log(
-                "Helicopter missiles remaining: " +
-                missilesRemaining
-            );
-
-            if (missilesRemaining <= 0)
-            {
-                BeginReturn();
-            }
-        }
-        else
+        if (projectile == null)
         {
             Debug.LogError(
                 "Helicopter missile prefab is missing HelicopterMissile!"
             );
 
             Destroy(missile);
+            return;
+        }
+
+        projectile.SetTarget(currentTarget);
+
+        // Play helicopter missile launch sound.
+        if (helicopterMissileSound != null)
+        {
+            missileAudioSource.PlayOneShot(
+                helicopterMissileSound,
+                missileVolume
+            );
+        }
+
+        missilesRemaining--;
+
+        Debug.Log(
+            "Helicopter missiles remaining: " + missilesRemaining
+        );
+
+        if (missilesRemaining <= 0)
+        {
+            BeginReturn();
         }
     }
 
@@ -227,13 +271,11 @@ public class HelicopterController : MonoBehaviour
 
         direction.Normalize();
 
-        Vector2 newPosition = Vector2.MoveTowards(
+        rb.MovePosition(Vector2.MoveTowards(
             rb.position,
             destination,
             moveSpeed * Time.fixedDeltaTime
-        );
-
-        rb.MovePosition(newPosition);
+        ));
 
         float targetAngle =
             Mathf.Atan2(direction.y, direction.x) *

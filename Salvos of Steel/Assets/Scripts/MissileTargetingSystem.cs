@@ -15,6 +15,7 @@ public class MissileTargetingSystem : MonoBehaviour
     [Header("Targeting Settings")]
     public float lockOnTime = 5f;
     public LayerMask enemyLayer;
+    public float targetingRadius = 0.2f;
 
     [Header("Big Missile Settings")]
     public int maxBigMissiles = 4;
@@ -55,6 +56,23 @@ public class MissileTargetingSystem : MonoBehaviour
 
     private HeavyShipMovement shipMovement;
     private Player2CursorController player2Cursor;
+    // HUD ACCESS
+    public int BigMissilesRemaining => bigMissilesRemaining;
+    public int SmallMissilesRemaining => smallMissilesRemaining;
+
+    public int BigMissileCapacity => maxBigMissileAmmo;
+    public int SmallMissileCapacity => maxSmallMissileAmmo;
+
+    public bool BigMissileReloading => bigMissileReloading;
+    public bool SmallMissileReloading => smallMissileReloading;
+
+    public float BigReloadTimeRemaining => bigReloadTimer;
+    public float SmallReloadTimeRemaining => smallReloadTimer;
+
+    public Transform CurrentTarget => currentTarget;
+    public bool TargetLocked => targetLocked;
+    public float CurrentLockTime => currentLockTime;
+    public float LockOnDuration => lockOnTime;
 
     void Start()
     {
@@ -83,6 +101,16 @@ public class MissileTargetingSystem : MonoBehaviour
     {
         if (shipMovement == null)
             return;
+
+        if (bigMissileReloading)
+        {
+            bigReloadTimer = Mathf.Max(0f, bigReloadTimer - Time.deltaTime);
+        }
+
+        if (smallMissileReloading)
+        {
+            smallReloadTimer = Mathf.Max(0f, smallReloadTimer - Time.deltaTime);
+        }
 
         UpdateTargeting();
 
@@ -130,6 +158,7 @@ public class MissileTargetingSystem : MonoBehaviour
     }
 
     // PLAYER 1 TARGETS PLAYER 2 WITH THE MOUSE.
+
     void UpdatePlayer1Targeting()
     {
         if (mainCamera == null)
@@ -158,31 +187,59 @@ public class MissileTargetingSystem : MonoBehaviour
 
         Transform newTarget = null;
 
-        // Check all colliders for an opposing player ship.
-        Collider2D[] playerHits = Physics2D.OverlapPointAll(targetPosition);
+        // Detect targets within the expanded cursor radius.
+        Collider2D[] hits = Physics2D.OverlapCircleAll(
+            targetPosition,
+            targetingRadius
+        );
 
-        foreach (Collider2D hit in playerHits)
+        // First check for an opposing helicopter.
+        foreach (Collider2D hit in hits)
         {
-            PlayerHealth player =
-                hit.GetComponentInParent<PlayerHealth>();
+            HelicopterHealth helicopter =
+                hit.GetComponentInParent<HelicopterHealth>();
 
-            if (player != null && player.transform != transform)
+            if (helicopter == null)
+                continue;
+
+            HelicopterController controller =
+                helicopter.GetComponentInParent<HelicopterController>();
+
+            if (controller != null &&
+                controller.Owner != null &&
+                controller.Owner.root != transform.root)
             {
-                newTarget = player.transform;
+                newTarget = helicopter.transform;
                 break;
             }
         }
 
-        // If no player ship is under the mouse, check enemies.
+        // Next check for the opposing player's ship.
         if (newTarget == null)
         {
-            Collider2D hit = Physics2D.OverlapPoint(
-                targetPosition,
-                enemyLayer
-            );
-
-            if (hit != null)
+            foreach (Collider2D hit in hits)
             {
+                PlayerHealth player =
+                    hit.GetComponentInParent<PlayerHealth>();
+
+                if (player != null &&
+                    player.transform.root != transform.root)
+                {
+                    newTarget = player.transform;
+                    break;
+                }
+            }
+        }
+
+        // Finally check existing AI enemies.
+        if (newTarget == null)
+        {
+            foreach (Collider2D hit in hits)
+            {
+                if ((enemyLayer.value &
+                    (1 << hit.gameObject.layer)) == 0)
+                    continue;
+
                 EnemyHealth enemy =
                     hit.GetComponentInParent<EnemyHealth>();
 
@@ -190,9 +247,16 @@ public class MissileTargetingSystem : MonoBehaviour
                     hit.GetComponentInParent<HelicopterHealth>();
 
                 if (enemy != null)
+                {
                     newTarget = enemy.transform;
-                else if (helicopter != null)
+                    break;
+                }
+
+                if (helicopter != null)
+                {
                     newTarget = helicopter.transform;
+                    break;
+                }
             }
         }
 
@@ -205,33 +269,53 @@ public class MissileTargetingSystem : MonoBehaviour
         ProcessTarget(newTarget, false);
     }
 
+
     // PLAYER 2 TARGETS PLAYER 1 USING THE CURSOR LOCK.
     void UpdatePlayer2Targeting()
     {
         if (player2Cursor == null)
             player2Cursor = FindAnyObjectByType<Player2CursorController>();
 
-        if (player2Cursor == null ||
-            !player2Cursor.IsLockedOn ||
-            player2Cursor.player1Target == null)
+        if (player2Cursor == null || !player2Cursor.IsLockedOn || player2Cursor.LockedTarget == null || player2Cursor.player1Target == null)
         {
             ResetTargeting();
             return;
         }
 
+        Transform newTarget = player2Cursor.LockedTarget;
+
+        // Validate Player 1's ship.
         PlayerHealth player =
-            player2Cursor.player1Target.GetComponentInParent<PlayerHealth>();
+            newTarget.GetComponentInParent<PlayerHealth>();
 
-        if (player == null)
+        if (player != null &&
+            player.transform.root == player2Cursor.player1Target.root)
         {
-            ResetTargeting();
+            ProcessTarget(player.transform, false);
             return;
         }
 
-        Debug.Log("Player 2 missile target: " + player.name + " | My ship: " + gameObject.name);
+        // Validate Player 1's helicopter.
+        HelicopterHealth helicopter =
+            newTarget.GetComponentInParent<HelicopterHealth>();
 
-        ProcessTarget(player.transform, true);
+        if (helicopter != null)
+        {
+            HelicopterController controller =
+                helicopter.GetComponentInParent<HelicopterController>();
+
+            if (controller != null &&
+                controller.Owner != null &&
+                controller.Owner.root == player2Cursor.player1Target.root)
+            {
+                ProcessTarget(helicopter.transform, false);
+                return;
+            }
+        }
+
+        ResetTargeting();
     }
+
 
     void ProcessTarget(Transform newTarget, bool instantLock)
     {
@@ -244,13 +328,19 @@ public class MissileTargetingSystem : MonoBehaviour
 
         if (currentTarget != newTarget)
         {
+            // Stop any previous lock-on sound immediately.
+            lockOnAudioSource.Stop();
+
             currentTarget = newTarget;
             currentLockTime = 0f;
             targetLocked = false;
 
+            // Start the lock-on sound from the beginning.
             if (targetLockSound != null && lockOnAudioSource != null)
             {
-                lockOnAudioSource.PlayOneShot(targetLockSound);
+                lockOnAudioSource.clip = targetLockSound;
+                lockOnAudioSource.loop = false;
+                lockOnAudioSource.Play();
             }
         }
 
@@ -262,20 +352,40 @@ public class MissileTargetingSystem : MonoBehaviour
             if (currentLockTime >= lockOnTime)
             {
                 targetLocked = true;
+
+                // Stop sound when lock is complete.
+                lockOnAudioSource.Stop();
+
                 Debug.Log("TARGET LOCKED: " + currentTarget.name);
             }
         }
     }
 
+
+
     void ResetTargeting()
     {
+        // Immediately cut off the lock-on sound.
+        if (lockOnAudioSource != null && lockOnAudioSource.isPlaying)
+        {
+            lockOnAudioSource.Stop();
+        }
+
         currentTarget = null;
         currentLockTime = 0f;
         targetLocked = false;
     }
 
+
     void FireBigMissile()
     {
+        if (currentTarget != null &&
+            currentTarget.GetComponentInParent<HelicopterHealth>() != null)
+        {
+            Debug.Log("BIG MISSILES CANNOT TARGET HELICOPTERS!");
+            return;
+        }
+
         if (bigMissilesRemaining <= 0)
         {
             Debug.Log("NO BIG MISSILES AVAILABLE!");
@@ -291,7 +401,7 @@ public class MissileTargetingSystem : MonoBehaviour
         FireMissile(
             bigMissilePrefab,
             bigMissileDamage,
-            true,
+            false,
             bigMissileLaunchSound
         );
 
@@ -414,104 +524,5 @@ public class MissileTargetingSystem : MonoBehaviour
         smallMissileReloading = false;
 
         Debug.Log("SMALL MISSILES FULLY RELOADED!");
-    }
-
-    void OnGUI()
-    {
-        GUIStyle titleStyle = new GUIStyle(GUI.skin.label);
-        titleStyle.fontSize = 17;
-        titleStyle.fontStyle = FontStyle.Bold;
-        titleStyle.normal.textColor = Color.white;
-
-        GUIStyle normalStyle = new GUIStyle(GUI.skin.label);
-        normalStyle.fontSize = 14;
-        normalStyle.normal.textColor = Color.white;
-
-        float x = uiPosition.x;
-        float y = uiPosition.y;
-
-        GUI.Label(
-            new Rect(x, y, 250, 25),
-            "MISSILE SYSTEM",
-            titleStyle
-        );
-
-        y += 25;
-
-        GUI.Label(
-            new Rect(x, y, 250, 22),
-            "BIG MISSILES: " +
-            bigMissilesRemaining + "/" +
-            maxBigMissileAmmo,
-            normalStyle
-        );
-
-        y += 22;
-
-        if (bigMissileReloading)
-        {
-            GUI.Label(
-                new Rect(x, y, 250, 22),
-                "Big Reload: " +
-                Mathf.Max(0f, bigReloadTimer).ToString("F1") + "s",
-                normalStyle
-            );
-
-            y += 22;
-        }
-
-        GUI.Label(
-            new Rect(x, y, 250, 22),
-            "SMALL MISSILES: " +
-            smallMissilesRemaining + "/" +
-            maxSmallMissileAmmo,
-            normalStyle
-        );
-
-        y += 22;
-
-        if (smallMissileReloading)
-        {
-            GUI.Label(
-                new Rect(x, y, 250, 22),
-                "Small Reload: " +
-                Mathf.Max(0f, smallReloadTimer).ToString("F1") + "s",
-                normalStyle
-            );
-
-            y += 22;
-        }
-
-        y += 8;
-
-        if (currentTarget != null)
-        {
-            if (targetLocked)
-            {
-                GUI.Label(
-                    new Rect(x, y, 300, 25),
-                    "TARGET LOCKED: " + currentTarget.name,
-                    titleStyle
-                );
-            }
-            else
-            {
-                GUI.Label(
-                    new Rect(x, y, 300, 25),
-                    "LOCKING: " +
-                    currentLockTime.ToString("F1") +
-                    " / " + lockOnTime + "s",
-                    normalStyle
-                );
-            }
-        }
-        else
-        {
-            GUI.Label(
-                new Rect(x, y, 300, 25),
-                "NO TARGET",
-                normalStyle
-            );
-        }
     }
 }

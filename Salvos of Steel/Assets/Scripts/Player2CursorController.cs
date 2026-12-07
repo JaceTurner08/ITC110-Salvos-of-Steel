@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,17 +8,19 @@ public class Player2CursorController : MonoBehaviour
     public float cursorSpeed = 800f;
     public float deadzone = 0.2f;
 
-    [Header("Lock-On")]
-    public float triggerThreshold = 0.5f;
-
     [Header("References")]
     public Camera mainCamera;
     public Transform player1Target;
 
+    [Header("Target Detection")]
+    public float targetingRadius = 0.2f;
+
     private Vector2 screenPosition;
     private bool isLockedOn;
+    private Transform lockedTarget;
 
     public bool IsLockedOn => isLockedOn;
+    public Transform LockedTarget => lockedTarget;
 
     void Start()
     {
@@ -25,61 +28,61 @@ public class Player2CursorController : MonoBehaviour
             mainCamera = Camera.main;
 
         if (mainCamera != null)
-            screenPosition = mainCamera.WorldToScreenPoint(transform.position);
+        {
+            screenPosition =
+                mainCamera.WorldToScreenPoint(transform.position);
+        }
     }
 
     void Update()
     {
         if (Gamepad.current == null || mainCamera == null)
+        {
+            UpdateHoveredTarget(null);
             return;
+        }
 
         Gamepad pad = Gamepad.current;
 
-        // RIGHT STICK — Move the cursor.
+        // RIGHT STICK - Move cursor.
         Vector2 stick = pad.rightStick.ReadValue();
 
-        if (!isLockedOn)
+        if (stick.magnitude > deadzone)
         {
-            if (stick.magnitude > deadzone)
+            screenPosition +=
+                stick * cursorSpeed * Time.deltaTime;
+        }
+
+        screenPosition.x = Mathf.Clamp(
+            screenPosition.x, 0f, Screen.width);
+
+        screenPosition.y = Mathf.Clamp(
+            screenPosition.y, 0f, Screen.height);
+
+        UpdateWorldPosition();
+
+        // AUTOMATIC TARGETING - Check what the cursor is hovering over.
+        Transform target = FindHoverTarget();
+
+        UpdateHoveredTarget(target);
+    }
+
+    void UpdateHoveredTarget(Transform target)
+    {
+        if (lockedTarget != target)
+        {
+            if (target != null)
             {
-                screenPosition += stick * cursorSpeed * Time.deltaTime;
+                Debug.Log("Player 2 targeting: " + target.name);
             }
-
-            // Keep cursor inside the screen.
-            screenPosition.x = Mathf.Clamp(screenPosition.x, 0f, Screen.width);
-            screenPosition.y = Mathf.Clamp(screenPosition.y, 0f, Screen.height);
-
-            UpdateWorldPosition();
-        }
-
-        // LEFT TRIGGER — Lock onto Player 1 only while hovering over them.
-        float triggerValue = pad.leftTrigger.ReadValue();
-
-        if (triggerValue >= triggerThreshold && !isLockedOn)
-        {
-            if (IsHoveringPlayer1())
+            else if (lockedTarget != null)
             {
-                isLockedOn = true;
-                Debug.Log("Player 2 cursor locked onto Player 1!");
+                Debug.Log("Player 2 stopped targeting.");
             }
         }
 
-        // Release trigger to unlock.
-        if (triggerValue < triggerThreshold && isLockedOn)
-        {
-            isLockedOn = false;
-
-            // Resume cursor from the current locked position.
-            screenPosition = mainCamera.WorldToScreenPoint(transform.position);
-
-            Debug.Log("Player 2 cursor unlocked.");
-        }
-
-        // While locked, follow Player 1.
-        if (isLockedOn && player1Target != null)
-        {
-            transform.position = player1Target.position;
-        }
+        lockedTarget = target;
+        isLockedOn = lockedTarget != null;
     }
 
     void UpdateWorldPosition()
@@ -89,31 +92,65 @@ public class Player2CursorController : MonoBehaviour
         );
 
         Vector3 worldPosition = mainCamera.ScreenToWorldPoint(
-            new Vector3(screenPosition.x, screenPosition.y, cameraDistance)
+            new Vector3(
+                screenPosition.x,
+                screenPosition.y,
+                cameraDistance
+            )
         );
 
         worldPosition.z = transform.position.z;
         transform.position = worldPosition;
     }
 
-    bool IsHoveringPlayer1()
+
+    Transform FindHoverTarget()
     {
         if (player1Target == null)
-            return false;
+            return null;
 
-        Collider2D[] hitColliders = Physics2D.OverlapPointAll(transform.position);
+        // Search a larger area around Player 2's cursor.
+        Collider2D[] hits = Physics2D.OverlapCircleAll(
+            transform.position,
+            targetingRadius
+        );
 
-        foreach (Collider2D hit in hitColliders)
+        // First check Player 1's helicopter.
+        foreach (Collider2D hit in hits)
         {
-            if (hit.transform == player1Target ||
-                hit.transform.IsChildOf(player1Target))
+            HelicopterHealth helicopter =
+                hit.GetComponentInParent<HelicopterHealth>();
+
+            if (helicopter == null)
+                continue;
+
+            HelicopterController controller =
+                helicopter.GetComponentInParent<HelicopterController>();
+
+            if (controller != null &&
+                controller.Owner != null &&
+                controller.Owner.root == player1Target.root)
             {
-                return true;
+                return helicopter.transform;
             }
         }
 
-        return false;
+        // Then check Player 1's ship.
+        foreach (Collider2D hit in hits)
+        {
+            PlayerHealth player =
+                hit.GetComponentInParent<PlayerHealth>();
+
+            if (player != null &&
+                player.transform.root == player1Target.root)
+            {
+                return player.transform;
+            }
+        }
+
+        return null;
     }
+
 
     public void SetPlayer1Target(Transform target)
     {

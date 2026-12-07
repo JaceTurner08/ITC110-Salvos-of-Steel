@@ -180,7 +180,9 @@ public class MissileProjectile : MonoBehaviour
             HelicopterHealth helicopter =
                 other.GetComponentInParent<HelicopterHealth>();
 
-            if (helicopter != null)
+            // Only damage the helicopter this missile was targeting.
+            if (helicopter != null &&
+                helicopter.transform == target)
             {
                 helicopter.TakeSmallMissileHit();
                 Destroy(gameObject);

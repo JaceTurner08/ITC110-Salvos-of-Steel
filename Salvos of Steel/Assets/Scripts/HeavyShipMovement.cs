@@ -15,7 +15,7 @@ public class HeavyShipMovement : MonoBehaviour
     public float turnSpeed = 45f;
 
     [Header("Island Collision")]
-    public float collisionSpeed = 0.15f;
+    public float collisionSpeed = 0.4f;
 
     [Header("Emergency Fuel")]
     public float fuelBoostMultiplier = 1.35f;
@@ -36,6 +36,16 @@ public class HeavyShipMovement : MonoBehaviour
     private Vector2 obstacleNormal;
 
     private bool fuelBoostActive = false;
+    private float fuelBoostEndTime;
+    // PUBLIC HUD PROPERTIES
+    public float CurrentSpeed => currentSpeed;
+    public bool FuelBoostActive => fuelBoostActive;
+    public float FuelBoostDuration => fuelBoostDuration;
+
+    public float FuelBoostTimeRemaining =>
+        fuelBoostActive
+            ? Mathf.Max(0f, fuelBoostEndTime - Time.time)
+            : 0f;
 
     void Awake()
     {
@@ -53,19 +63,23 @@ public class HeavyShipMovement : MonoBehaviour
 
     void Update()
     {
-        // Keyboard: press 1 or Numpad 1 for Emergency Fuel.
-        if (Keyboard.current != null &&
-            (Keyboard.current.digit1Key.wasPressedThisFrame ||
-             Keyboard.current.numpad1Key.wasPressedThisFrame))
+        // PLAYER 1 — KEYBOARD
+        if (playerNumber == 1 && Keyboard.current != null)
         {
-            ActivateEmergencyFuel();
+            if (Keyboard.current.digit1Key.wasPressedThisFrame ||
+                Keyboard.current.numpad1Key.wasPressedThisFrame)
+            {
+                ActivateEmergencyFuel();
+            }
         }
 
-        // Controller: press Triangle for Emergency Fuel.
-        if (Gamepad.current != null &&
-            Gamepad.current.buttonNorth.wasPressedThisFrame)
+        // PLAYER 2 — CONTROLLER
+        if (playerNumber == 2 && Gamepad.current != null)
         {
-            ActivateEmergencyFuel();
+            if (Gamepad.current.buttonSouth.wasPressedThisFrame)
+            {
+                ActivateEmergencyFuel();
+            }
         }
     }
 
@@ -92,12 +106,14 @@ public class HeavyShipMovement : MonoBehaviour
     IEnumerator EmergencyFuelBoost()
     {
         fuelBoostActive = true;
+        fuelBoostEndTime = Time.time + fuelBoostDuration;
 
         Debug.Log("EMERGENCY FUEL ACTIVATED!");
 
         yield return new WaitForSeconds(fuelBoostDuration);
 
         fuelBoostActive = false;
+        fuelBoostEndTime = 0f;
 
         Debug.Log("Emergency Fuel boost has expired.");
     }

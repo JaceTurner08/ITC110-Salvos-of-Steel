@@ -115,6 +115,14 @@ PrefabInstance:
       propertyPath: missileLaunchPoint
       value: 
       objectReference: {fileID: 5427963224869361501}
+    - target: {fileID: 3073238565062195231, guid: 08af8fe6e59ad5c4a89a64bb649f505a, type: 3}
+      propertyPath: helicopterEngineSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5c941ac51feaa0d44a5e8c30c95ecdbe, type: 3}
+    - target: {fileID: 3073238565062195231, guid: 08af8fe6e59ad5c4a89a64bb649f505a, type: 3}
+      propertyPath: helicopterMissileSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 825fb2c5631f47241bf7533065c9e95d, type: 3}
     - target: {fileID: 7896384585408660534, guid: 08af8fe6e59ad5c4a89a64bb649f505a, type: 3}
       propertyPath: m_Offset.x
       value: 0

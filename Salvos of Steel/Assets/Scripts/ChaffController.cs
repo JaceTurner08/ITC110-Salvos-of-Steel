@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,61 +8,105 @@ public class ChaffController : MonoBehaviour
     public float guidanceDisruptionDuration = 5f;
     public float cooldownDuration = 12f;
 
+    [Header("Controller Settings")]
+    public float triggerThreshold = 0.5f;
+
     [Header("Chaff Effect")]
     public GameObject chaffEffectPrefab;
     public float effectDuration = 0.6f;
 
     private float nextChaffTime = 0f;
 
+    private HeavyShipMovement shipMovement;
+
+    void Awake()
+    {
+        shipMovement = GetComponent<HeavyShipMovement>();
+    }
+
     void Update()
     {
-        if (Keyboard.current != null &&
-            Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            if (Time.time >= nextChaffTime)
-            {
-                DeployChaff();
-            }
-            else
-            {
-                float remaining = nextChaffTime - Time.time;
+        if (shipMovement == null)
+            return;
 
-                Debug.Log("Chaff recharging: " +
-                    remaining.ToString("F1") + " seconds remaining.");
+        // PLAYER 1: SPACEBAR ONLY
+        if (shipMovement.playerNumber == 1)
+        {
+            if (Keyboard.current != null &&
+                Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                TryDeployChaff();
             }
+        }
+
+        // PLAYER 2: RIGHT TRIGGER (RT / R2) ONLY
+        else if (shipMovement.playerNumber == 2)
+        {
+            if (Gamepad.current != null &&
+                Gamepad.current.rightTrigger.wasPressedThisFrame)
+            {
+                TryDeployChaff();
+            }
+        }
+    }
+
+    void TryDeployChaff()
+    {
+        if (Time.time >= nextChaffTime)
+        {
+            DeployChaff();
+        }
+        else
+        {
+            float remaining = nextChaffTime - Time.time;
+
+            Debug.Log(
+                "Chaff recharging: " +
+                remaining.ToString("F1") +
+                " seconds remaining."
+            );
         }
     }
 
     void DeployChaff()
     {
-        // Start cooldown immediately.
+        // Start this ship's cooldown immediately.
         nextChaffTime = Time.time + cooldownDuration;
 
-        Debug.Log("CHAFF DEPLOYED!");
+        Debug.Log(
+            "PLAYER " + shipMovement.playerNumber +
+            " CHAFF DEPLOYED!"
+        );
 
         // Disrupt incoming big missiles.
         MissileProjectile[] bigMissiles =
             FindObjectsByType<MissileProjectile>(
-                FindObjectsSortMode.None);
+                FindObjectsSortMode.None
+            );
 
         foreach (MissileProjectile missile in bigMissiles)
         {
             if (missile.IsTargeting(transform))
             {
-                missile.DisableGuidance(guidanceDisruptionDuration);
+                missile.DisableGuidance(
+                    guidanceDisruptionDuration
+                );
             }
         }
 
         // Disrupt incoming small missiles.
         smallMissile[] smallMissiles =
             FindObjectsByType<smallMissile>(
-                FindObjectsSortMode.None);
+                FindObjectsSortMode.None
+            );
 
         foreach (smallMissile missile in smallMissiles)
         {
             if (missile.IsTargeting(transform))
             {
-                missile.DisableGuidance(guidanceDisruptionDuration);
+                missile.DisableGuidance(
+                    guidanceDisruptionDuration
+                );
             }
         }
 
@@ -78,7 +123,9 @@ public class ChaffController : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Chaff Effect Prefab is missing!");
+            Debug.LogWarning(
+                "Chaff Effect Prefab is missing!"
+            );
         }
     }
 }

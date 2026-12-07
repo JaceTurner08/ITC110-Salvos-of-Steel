@@ -1,6 +1,7 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PowerupInventory))]
 public class RailgunSystem : MonoBehaviour
@@ -14,12 +15,16 @@ public class RailgunSystem : MonoBehaviour
     public float beamLifetime = 2f;
 
     public AudioClip railgunFire;
+    public AudioMixerGroup railgunMixerGroup;
 
     [Header("Beam Settings")]
     [Tooltip("Extra width for detecting enemies hit by the beam.")]
     public float damageWidthMultiplier = 1f;
 
     private PowerupInventory inventory;
+    private HeavyShipMovement shipMovement;
+    private Player2CursorController player2Cursor;
+
     private Camera mainCamera;
 
     private bool isAiming = false;
@@ -31,18 +36,26 @@ public class RailgunSystem : MonoBehaviour
     void Awake()
     {
         inventory = GetComponent<PowerupInventory>();
+        shipMovement = GetComponent<HeavyShipMovement>();
     }
 
     void Start()
     {
         mainCamera = Camera.main;
+
+        if (shipMovement != null && shipMovement.playerNumber == 2)
+        {
+            player2Cursor =
+                FindAnyObjectByType<Player2CursorController>();
+        }
     }
 
     void Update()
     {
-        if (Keyboard.current == null || Mouse.current == null)
+        if (shipMovement == null)
             return;
 
+        // CHARGING — BOTH PLAYERS
         if (isCharging)
         {
             chargeTimer -= Time.deltaTime;
@@ -57,49 +70,106 @@ public class RailgunSystem : MonoBehaviour
             return;
         }
 
-        if (Keyboard.current.digit5Key.wasPressedThisFrame ||
-            Keyboard.current.numpad5Key.wasPressedThisFrame)
+        // PLAYER 1 — KEYBOARD AND MOUSE
+        if (shipMovement.playerNumber == 1)
         {
+            if (Keyboard.current == null || Mouse.current == null)
+                return;
+
+            if (Keyboard.current.digit5Key.wasPressedThisFrame ||
+                Keyboard.current.numpad5Key.wasPressedThisFrame)
+            {
+                if (isAiming)
+                {
+                    isAiming = false;
+                    Debug.Log("RAILGUN AIMING CANCELLED!");
+                }
+                else if (inventory.railgunCount > 0)
+                {
+                    isAiming = true;
+                    Debug.Log(
+                        "RAILGUN READY! CLICK YOUR TARGET LOCATION!"
+                    );
+                }
+                else
+                {
+                    Debug.Log("NO RAILGUN AVAILABLE!");
+                }
+            }
+
             if (isAiming)
             {
-                isAiming = false;
-                Debug.Log("RAILGUN AIMING CANCELLED!");
-            }
-            else if (inventory.railgunCount > 0)
-            {
-                isAiming = true;
-                Debug.Log("RAILGUN READY! CLICK YOUR TARGET LOCATION!");
-            }
-            else
-            {
-                Debug.Log("NO RAILGUN AVAILABLE!");
+                if (Keyboard.current.escapeKey.wasPressedThisFrame)
+                {
+                    isAiming = false;
+                    Debug.Log("RAILGUN AIMING CANCELLED!");
+                    return;
+                }
+
+                if (Mouse.current.leftButton.wasPressedThisFrame)
+                {
+                    SelectFiringPoint(
+                        GetMouseWorldPosition()
+                    );
+                }
             }
         }
 
-        if (isAiming)
+        // PLAYER 2 — CONTROLLER
+        if (shipMovement.playerNumber == 2 &&
+            Gamepad.current != null)
         {
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Gamepad.current.dpad.left.wasPressedThisFrame)
             {
-                isAiming = false;
-                Debug.Log("RAILGUN AIMING CANCELLED!");
-                return;
-            }
+                if (player2Cursor == null)
+                {
+                    Debug.LogError(
+                        "Player 2 Cursor Controller was not found!"
+                    );
+                    return;
+                }
 
-            if (Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                SelectFiringPoint();
+                if (inventory.railgunCount <= 0)
+                {
+                    Debug.Log("NO RAILGUN AVAILABLE!");
+                    return;
+                }
+
+                SelectFiringPoint(
+                    player2Cursor.transform.position
+                );
             }
         }
     }
 
-    void SelectFiringPoint()
+    Vector2 GetMouseWorldPosition()
     {
         if (mainCamera == null)
             mainCamera = Camera.main;
 
-        if (mainCamera == null || railgunLaunchPoint == null)
+        if (mainCamera == null || Mouse.current == null)
+            return Vector2.zero;
+
+        Vector3 mousePosition =
+            Mouse.current.position.ReadValue();
+
+        Vector3 worldPosition =
+            mainCamera.ScreenToWorldPoint(mousePosition);
+
+        return new Vector2(
+            worldPosition.x,
+            worldPosition.y
+        );
+    }
+
+    void SelectFiringPoint(Vector2 firingPosition)
+    {
+        if (mainCamera == null)
+            mainCamera = Camera.main;
+
+        if (railgunLaunchPoint == null)
         {
-            Debug.LogError("Railgun camera or launch point is missing!");
+            Debug.LogError("Railgun launch point is missing!");
             return;
         }
 
@@ -109,16 +179,7 @@ public class RailgunSystem : MonoBehaviour
             return;
         }
 
-        Vector3 mousePosition =
-            Mouse.current.position.ReadValue();
-
-        Vector3 worldPosition =
-            mainCamera.ScreenToWorldPoint(mousePosition);
-
-        selectedPoint = new Vector2(
-            worldPosition.x,
-            worldPosition.y
-        );
+        selectedPoint = firingPosition;
 
         Vector2 direction =
             selectedPoint - (Vector2)railgunLaunchPoint.position;
@@ -140,14 +201,29 @@ public class RailgunSystem : MonoBehaviour
         isCharging = true;
         chargeTimer = chargeTime;
 
-        Debug.Log("RAILGUN CHARGING! " + chargeTime + " SECONDS!");
+        // Play charging sound immediately.
+        if (GameAudioManager.Instance != null &&
+            railgunFire != null)
+        {
+            GameAudioManager.Instance.PlaySound(
+                railgunFire,
+                railgunMixerGroup
+            );
+        }
+
+        Debug.Log(
+            "RAILGUN CHARGING! " + chargeTime + " SECONDS!"
+        );
     }
 
     void FireRailgun()
     {
-        if (railgunLaunchPoint == null || railgunBeamPrefab == null)
+        if (railgunLaunchPoint == null ||
+            railgunBeamPrefab == null)
         {
-            Debug.LogError("Railgun launch point or beam prefab is missing!");
+            Debug.LogError(
+                "Railgun launch point or beam prefab is missing!"
+            );
             return;
         }
 
@@ -162,7 +238,6 @@ public class RailgunSystem : MonoBehaviour
 
         direction.Normalize();
 
-        // The clicked location is the center of the beam.
         float desiredBeamLength = distance * 2f;
 
         float angle =
@@ -181,7 +256,11 @@ public class RailgunSystem : MonoBehaviour
 
         if (spriteRenderer == null)
         {
-            Debug.LogError("Railgun prefab needs a SpriteRenderer!", beam);
+            Debug.LogError(
+                "Railgun prefab needs a SpriteRenderer!",
+                beam
+            );
+
             Destroy(beam);
             return;
         }
@@ -196,17 +275,19 @@ public class RailgunSystem : MonoBehaviour
 
         if (originalLength <= 0f)
         {
-            Debug.LogError("Railgun beam has an invalid sprite length!");
+            Debug.LogError(
+                "Railgun beam has an invalid sprite length!"
+            );
+
             Destroy(beam);
             return;
         }
 
-        // Scale only along the beam's length.
-        originalScale.x *= desiredBeamLength / originalLength;
+        originalScale.x *=
+            desiredBeamLength / originalLength;
 
         beam.transform.localScale = originalScale;
 
-        // Detect every enemy intersecting the beam.
         DamageEnemiesAlongBeam(
             selectedPoint,
             desiredBeamLength,
@@ -259,6 +340,7 @@ public class RailgunSystem : MonoBehaviour
     void OnGUI()
     {
         GUIStyle style = new GUIStyle(GUI.skin.label);
+
         style.fontSize = 18;
         style.fontStyle = FontStyle.Bold;
         style.normal.textColor = Color.white;

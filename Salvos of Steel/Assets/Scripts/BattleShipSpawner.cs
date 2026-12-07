@@ -14,6 +14,10 @@ public class BattleShipSpawner : MonoBehaviour
     [Header("Player 2 Cursor")]
     public Player2CursorController player2Cursor;
 
+    [Header("Player HUDs")]
+    public PlayerHUDController player1HUD;
+    public PlayerHUDController player2HUD;
+
     private void Start()
     {
         SpawnPlayers();
@@ -23,7 +27,6 @@ public class BattleShipSpawner : MonoBehaviour
     {
         // Spawn Player 1
         GameObject player1Ship = GetShipPrefab(MatchSetup.Player1Ship);
-
         GameObject spawnedPlayer1 = null;
 
         if (player1Ship != null && player1SpawnPoint != null)
@@ -49,10 +52,11 @@ public class BattleShipSpawner : MonoBehaviour
 
         // Spawn Player 2
         GameObject player2Ship = GetShipPrefab(MatchSetup.Player2Ship);
+        GameObject spawnedPlayer2 = null;
 
         if (player2Ship != null && player2SpawnPoint != null)
         {
-            GameObject spawnedPlayer2 = Instantiate(
+            spawnedPlayer2 = Instantiate(
                 player2Ship,
                 player2SpawnPoint.position,
                 player2SpawnPoint.rotation
@@ -64,6 +68,7 @@ public class BattleShipSpawner : MonoBehaviour
             if (movement2 != null)
             {
                 movement2.playerNumber = 2;
+
                 Debug.Log("Player 2 assigned player number: " +
                     movement2.playerNumber);
             }
@@ -75,7 +80,27 @@ public class BattleShipSpawner : MonoBehaviour
             Debug.LogError("Player 2 ship prefab or spawn point is missing!");
         }
 
-        // Connect Player 2's cursor to Player 1's ship.
+        // Connect Player 1 HUD
+        if (player1HUD != null && spawnedPlayer1 != null)
+        {
+            player1HUD.Initialize(spawnedPlayer1);
+        }
+        else
+        {
+            Debug.LogError("Player 1 HUD or spawned ship is missing!");
+        }
+
+        // Connect Player 2 HUD
+        if (player2HUD != null && spawnedPlayer2 != null)
+        {
+            player2HUD.Initialize(spawnedPlayer2);
+        }
+        else
+        {
+            Debug.LogError("Player 2 HUD or spawned ship is missing!");
+        }
+
+        // Connect Player 2's cursor to Player 1's ship
         if (player2Cursor != null && spawnedPlayer1 != null)
         {
             player2Cursor.SetPlayer1Target(spawnedPlayer1.transform);

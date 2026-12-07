@@ -8,42 +8,53 @@ public class SmokeScreenController : MonoBehaviour
     public GameObject smokeScreenPrefab;
 
     private PowerupInventory inventory;
+    private HeavyShipMovement shipMovement;
 
     void Awake()
     {
         inventory = GetComponent<PowerupInventory>();
+        shipMovement = GetComponent<HeavyShipMovement>();
     }
 
     void Update()
     {
-        if (Keyboard.current == null)
+        if (shipMovement == null)
             return;
 
-        // Press 3 to deploy a smoke screen
-        if (Keyboard.current.digit3Key.wasPressedThisFrame ||
-            Keyboard.current.numpad3Key.wasPressedThisFrame)
+        // PLAYER 1 — KEYBOARD
+        if (shipMovement.playerNumber == 1 && Keyboard.current != null)
         {
-            DeploySmokeScreen();
+            if (Keyboard.current.digit3Key.wasPressedThisFrame ||
+                Keyboard.current.numpad3Key.wasPressedThisFrame)
+            {
+                DeploySmokeScreen();
+            }
+        }
+
+        // PLAYER 2 — CONTROLLER
+        if (shipMovement.playerNumber == 2 && Gamepad.current != null)
+        {
+            if (Gamepad.current.buttonWest.wasPressedThisFrame)
+            {
+                DeploySmokeScreen();
+            }
         }
     }
 
     void DeploySmokeScreen()
     {
-        // Make sure the prefab is assigned
         if (smokeScreenPrefab == null)
         {
             Debug.LogError("Smoke Screen Prefab is missing!");
             return;
         }
 
-        // Check inventory and consume one smoke screen
         if (!inventory.UseSmokeScreen())
         {
             Debug.Log("You have no Smoke Screens available!");
             return;
         }
 
-        // Spawn smoke at the player's current position
         Instantiate(
             smokeScreenPrefab,
             transform.position,

@@ -239,7 +239,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4016595196916847131}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -373,7 +373,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4493620954729292481}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7cef7a5070d806b4485e77f882f94813, type: 3}
   m_Name: 
@@ -387,7 +387,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4493620954729292481}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e03a93c0bc22acd4abfbe740cfd9b90c, type: 3}
   m_Name: 
@@ -444,7 +444,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4792965678684968749}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -555,6 +555,7 @@ GameObject:
   - component: {fileID: 872490285666587612}
   - component: {fileID: 4755094533568452719}
   - component: {fileID: 3737865197960698115}
+  - component: {fileID: 3820767387000329736}
   m_Layer: 0
   m_Name: Medium Ship
   m_TagString: Player
@@ -696,6 +697,8 @@ MonoBehaviour:
   collisionSpeed: 0.15
   fuelBoostMultiplier: 1.35
   fuelBoostDuration: 10
+  controllerDeadzone: 0.2
+  playerNumber: 1
 --- !u!114 &2748072926994292640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -715,6 +718,7 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
+  targetingRadius: 0.4
   maxBigMissiles: 3
   maxBigMissileAmmo: 3
   bigMissileDamage: 5877
@@ -724,6 +728,10 @@ MonoBehaviour:
   smallMissileDamage: 4489
   smallMissileReloadTime: 5
   uiPosition: {x: 20, y: 100}
+  bigMissileLaunchSound: {fileID: 8300000, guid: c8978173a209d9641a81e022689ee1e5, type: 3}
+  smallMissileLaunchSound: {fileID: 8300000, guid: 7a4bf829d92df704aa7bf4291e450b3f, type: 3}
+  targetLockSound: {fileID: 8300000, guid: 09134f35c0d1a9f45b875d36d31c5656, type: 3}
+  missileMixerGroup: {fileID: -2982342161873432657, guid: fe841c688689bad4ab914b3ab8f93c9f, type: 2}
 --- !u!70 &5028831477190149746
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -805,12 +813,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72c55af91e2b6a84a87bf2f339cbf217, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerupInventory
-  emergencyFuelCount: 1
-  airstrikeCount: 1
-  smokeScreenCount: 1
-  interceptionCount: 1
-  railgunCount: 1
-  showPowerupHUD: 1
+  emergencyFuelCount: 0
+  airstrikeCount: 0
+  smokeScreenCount: 0
+  interceptionCount: 0
+  railgunCount: 0
+  emergencyFuelPickupSound: {fileID: 8300000, guid: f3161e8d2a29e46418c812b56b734d90, type: 3}
+  emergencyFuelActivationSound: {fileID: 8300000, guid: ac43111ad43c04c4595a1fab06d1dd86, type: 3}
+  airstrikePickupSound: {fileID: 8300000, guid: a71061f49a9c5c34c9eb78b5ec1d001a, type: 3}
+  airstrikeActivationSound: {fileID: 8300000, guid: d3f5cf320a91b6a43b0ba73406726c01, type: 3}
+  smokeScreenPickupSound: {fileID: 8300000, guid: a71061f49a9c5c34c9eb78b5ec1d001a, type: 3}
+  smokeScreenActivationSound: {fileID: 8300000, guid: 49e20c25f31bb0a44b0fa422a9826dff, type: 3}
+  interceptionPickupSound: {fileID: 8300000, guid: a71061f49a9c5c34c9eb78b5ec1d001a, type: 3}
+  interceptionActivationSound: {fileID: 8300000, guid: f62e37e13f0177042accc0dc1b455a22, type: 3}
+  railgunPickupSound: {fileID: 8300000, guid: a71061f49a9c5c34c9eb78b5ec1d001a, type: 3}
+  railgunActivationSound: {fileID: 8300000, guid: 8ec9145c0a5d372488b79dfe67a48db8, type: 3}
+  repairPickupSound: {fileID: 0}
+  repairActivationSound: {fileID: 8300000, guid: 01ba78294480f7849b061886335bd519, type: 3}
+  showPowerupHUD: 0
 --- !u!114 &1504537977447771901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -872,6 +892,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChaffController
   guidanceDisruptionDuration: 5
   cooldownDuration: 12
+  triggerThreshold: 0.5
   chaffEffectPrefab: {fileID: 6106225354619061172, guid: 3a2e4a2ec9d0fd843a620cddaaae7db0, type: 3}
   effectDuration: 0.6
 --- !u!114 &4664047890223790476
@@ -886,11 +907,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c68f9a7e87437f46a43b758b9d6eeba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RailgunSystem
-  railgunBeamPrefab: {fileID: 0}
+  railgunBeamPrefab: {fileID: 6418990745747374112, guid: eacf34e8e9a949b419188f7a85978707, type: 3}
   railgunLaunchPoint: {fileID: 4073962333403960823}
   chargeTime: 4
   damage: 25000
   beamLifetime: 2
+  railgunFire: {fileID: 8300000, guid: 8ec9145c0a5d372488b79dfe67a48db8, type: 3}
+  railgunMixerGroup: {fileID: -8000317732886932392, guid: fe841c688689bad4ab914b3ab8f93c9f, type: 2}
   damageWidthMultiplier: 1
 --- !u!114 &378850553033653444
 MonoBehaviour:
@@ -959,8 +982,105 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipRepairSystem
   repairDuration: 10
-  repairPercentage: 0.3
-  cooldownDuration: 5
+  repairPercentage: 0.35
+  cooldownDuration: 15
+--- !u!82 &3820767387000329736
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5335309455288509051}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &6067516469934527095
 GameObject:
   m_ObjectHideFlags: 0
@@ -971,6 +1091,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4073962333403960823}
   - component: {fileID: 4300047826040598431}
+  - component: {fileID: 4715326803570541928}
   m_Layer: 0
   m_Name: RailgunLaunchPoint
   m_TagString: Untagged
@@ -1010,7 +1131,116 @@ MonoBehaviour:
   smokeScreenCount: 0
   interceptionCount: 0
   railgunCount: 0
+  emergencyFuelPickupSound: {fileID: 0}
+  emergencyFuelActivationSound: {fileID: 0}
+  airstrikePickupSound: {fileID: 0}
+  airstrikeActivationSound: {fileID: 0}
+  smokeScreenPickupSound: {fileID: 0}
+  smokeScreenActivationSound: {fileID: 0}
+  interceptionPickupSound: {fileID: 0}
+  interceptionActivationSound: {fileID: 0}
+  railgunPickupSound: {fileID: 0}
+  railgunActivationSound: {fileID: 0}
+  repairPickupSound: {fileID: 0}
+  repairActivationSound: {fileID: 0}
   showPowerupHUD: 1
+--- !u!82 &4715326803570541928
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6067516469934527095}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &6218153237604424716
 GameObject:
   m_ObjectHideFlags: 0

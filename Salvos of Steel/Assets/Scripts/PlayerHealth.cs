@@ -15,10 +15,12 @@ public class PlayerHealth : MonoBehaviour
 
     private bool isDestroyed = false;
     private ShipDamageFireEffects fireEffects;
+    private HeavyShipMovement shipMovement;
 
     void Awake()
     {
         fireEffects = GetComponent<ShipDamageFireEffects>();
+        shipMovement = GetComponent<HeavyShipMovement>();
     }
 
     void Start()
@@ -41,7 +43,22 @@ public class PlayerHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             isDestroyed = true;
+
             Debug.Log("PLAYER SHIP DESTROYED!");
+
+            if (shipMovement != null &&
+                GameOverManager.Instance != null)
+            {
+                GameOverManager.Instance.PlayerDestroyed(
+                    shipMovement.playerNumber
+                );
+            }
+            else
+            {
+                Debug.LogError(
+                    "Cannot register victory! Missing HeavyShipMovement or GameOverManager."
+                );
+            }
 
             Destroy(gameObject);
         }
@@ -49,7 +66,8 @@ public class PlayerHealth : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if ((damagingLayers.value & (1 << collision.gameObject.layer)) != 0)
+        if ((damagingLayers.value &
+            (1 << collision.gameObject.layer)) != 0)
         {
             TakeDamage(collisionDamage);
         }

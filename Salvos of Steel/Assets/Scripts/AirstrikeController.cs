@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
+[RequireComponent(typeof(PowerupInventory))]
 public class AirstrikeController : MonoBehaviour
 {
     [Header("Airstrike Prefabs")]
@@ -16,6 +17,8 @@ public class AirstrikeController : MonoBehaviour
     public float explosionAnimationDuration = 2f;
 
     private PowerupInventory inventory;
+    private HeavyShipMovement shipMovement;
+    private Player2CursorController player2Cursor;
 
     private GameObject targetingCircle;
 
@@ -27,35 +30,73 @@ public class AirstrikeController : MonoBehaviour
     void Awake()
     {
         inventory = GetComponent<PowerupInventory>();
+        shipMovement = GetComponent<HeavyShipMovement>();
+    }
+
+    void Start()
+    {
+        if (shipMovement != null && shipMovement.playerNumber == 2)
+        {
+            player2Cursor = FindAnyObjectByType<Player2CursorController>();
+
+            if (player2Cursor == null)
+            {
+                Debug.LogError("Player2CursorController not found!");
+            }
+        }
     }
 
     void Update()
     {
-        if (Keyboard.current == null || Mouse.current == null)
+        if (shipMovement == null)
             return;
 
-        // Press 2 to activate or cancel targeting.
-        if (Keyboard.current.digit2Key.wasPressedThisFrame ||
-            Keyboard.current.numpad2Key.wasPressedThisFrame)
+        // PLAYER 1 — KEYBOARD AND MOUSE
+        if (shipMovement.playerNumber == 1)
         {
+            if (Keyboard.current == null || Mouse.current == null)
+                return;
+
+            if (Keyboard.current.digit2Key.wasPressedThisFrame ||
+                Keyboard.current.numpad2Key.wasPressedThisFrame)
+            {
+                if (targetingActive)
+                    CancelAirstrike();
+                else if (!airstrikeInProgress)
+                    ActivateAirstrike();
+            }
+
             if (targetingActive)
             {
-                CancelAirstrike();
-            }
-            else if (!airstrikeInProgress)
-            {
-                ActivateAirstrike();
+                UpdateTargetingCircle();
+
+                if (Mouse.current.leftButton.wasPressedThisFrame)
+                    ConfirmAirstrike();
             }
         }
 
-        if (targetingActive)
+        // PLAYER 2 — DUALSENSE CONTROLLER
+        if (shipMovement.playerNumber == 2 && Gamepad.current != null)
         {
-            UpdateTargetingCircle();
+            Gamepad pad = Gamepad.current;
 
-            // Left-click confirms the target location.
-            if (Mouse.current.leftButton.wasPressedThisFrame)
+            if (targetingActive)
             {
-                ConfirmAirstrike();
+                UpdatePlayer2TargetingCircle();
+
+                // Cross confirms the strike location.
+                if (pad.buttonSouth.wasPressedThisFrame)
+                    ConfirmAirstrike();
+
+                // D-pad Right cancels targeting.
+                if (pad.dpad.right.wasPressedThisFrame)
+                    CancelAirstrike();
+            }
+            else if (!airstrikeInProgress &&
+                     pad.buttonEast.wasPressedThisFrame)
+            {
+                // Circle activates targeting.
+                ActivateAirstrike();
             }
         }
     }
@@ -75,15 +116,15 @@ public class AirstrikeController : MonoBehaviour
             Debug.LogError(
                 "Assign the targeting circle, airplane, and explosion prefabs!"
             );
-
             return;
         }
 
         if (!inventory.UseAirstrike())
             return;
 
-        targetingActive = true;
+        // Play the centralized Airstrike activation sound.
 
+        targetingActive = true;
         targetingCircle = Instantiate(targetingCirclePrefab);
 
         Debug.Log("AIRSTRIKE TARGETING ACTIVATED!");
@@ -91,12 +132,15 @@ public class AirstrikeController : MonoBehaviour
 
     void CancelAirstrike()
     {
+        if (!targetingActive)
+            return;
+
         targetingActive = false;
 
         if (targetingCircle != null)
-        {
             Destroy(targetingCircle);
-        }
+
+        targetingCircle = null;
 
         // Return the unused Airstrike to inventory.
         inventory.AddAirstrike();
@@ -106,15 +150,25 @@ public class AirstrikeController : MonoBehaviour
 
     void UpdateTargetingCircle()
     {
-        if (Camera.main == null || targetingCircle == null)
+        if (Camera.main == null || targetingCircle == null ||
+            Mouse.current == null)
             return;
 
-        Vector3 mousePosition =
-            Mouse.current.position.ReadValue();
+        Vector3 mousePosition = Mouse.current.position.ReadValue();
 
         Vector3 worldPosition =
             Camera.main.ScreenToWorldPoint(mousePosition);
 
+        worldPosition.z = 0f;
+        targetingCircle.transform.position = worldPosition;
+    }
+
+    void UpdatePlayer2TargetingCircle()
+    {
+        if (targetingCircle == null || player2Cursor == null)
+            return;
+
+        Vector3 worldPosition = player2Cursor.transform.position;
         worldPosition.z = 0f;
 
         targetingCircle.transform.position = worldPosition;
@@ -122,11 +176,17 @@ public class AirstrikeController : MonoBehaviour
 
     void ConfirmAirstrike()
     {
+        if (!targetingActive || targetingCircle == null)
+            return;
+
+        inventory.PlayAirstrikeActivationSound();
+
         selectedStrikePosition = targetingCircle.transform.position;
 
         targetingActive = false;
 
         Destroy(targetingCircle);
+        targetingCircle = null;
 
         Debug.Log("AIRSTRIKE LOCATION CONFIRMED!");
 
@@ -137,40 +197,32 @@ public class AirstrikeController : MonoBehaviour
 
     IEnumerator PerformAirstrike()
     {
-        // Wait six seconds before the airplane arrives.
         yield return new WaitForSeconds(planeArrivalDelay);
 
         Debug.Log("AIRPLANE INCOMING!");
 
-        // Fly the airplane across the screen.
         yield return StartCoroutine(FlyAirplane());
 
         Debug.Log("AIRPLANE HAS LEFT THE SCREEN!");
 
-        // Wait half a second after the airplane exits.
         yield return new WaitForSeconds(explosionDelay);
 
-        // Spawn the explosion at the selected location.
         GameObject explosion = Instantiate(
             explosionPrefab,
             selectedStrikePosition,
             Quaternion.identity
         );
 
-        AirstrikeExplosion explosionScript = explosion.GetComponent<AirstrikeExplosion>();
+        AirstrikeExplosion explosionScript =
+            explosion.GetComponent<AirstrikeExplosion>();
 
         if (explosionScript != null)
-        {
             explosionScript.ActivateExplosion();
-        }
         else
-        {
             Debug.LogError("AirstrikeExplosion component is missing!");
-        }
 
         Debug.Log("AIRSTRIKE EXPLOSION!");
 
-        // Remove the explosion after its animation finishes.
         Destroy(explosion, explosionAnimationDuration);
 
         airstrikeInProgress = false;
@@ -187,11 +239,9 @@ public class AirstrikeController : MonoBehaviour
             yield break;
         }
 
-        // Find the selected location's vertical screen position.
         float viewportY =
             cam.WorldToViewportPoint(selectedStrikePosition).y;
 
-        // Position the airplane outside both screen edges.
         float cameraDistance = Mathf.Abs(cam.transform.position.z);
 
         Vector3 startPosition = cam.ViewportToWorldPoint(
@@ -205,7 +255,6 @@ public class AirstrikeController : MonoBehaviour
         startPosition.z = 0f;
         endPosition.z = 0f;
 
-        // Spawn airplane on the right.
         GameObject airplane = Instantiate(
             airplanePrefab,
             startPosition,
@@ -213,10 +262,8 @@ public class AirstrikeController : MonoBehaviour
         );
 
         float elapsed = 0f;
-
         float flightDuration = Mathf.Max(0.1f, planeFlightDuration);
 
-        // Move airplane from right to left.
         while (elapsed < flightDuration)
         {
             float progress = elapsed / flightDuration;
@@ -228,12 +275,10 @@ public class AirstrikeController : MonoBehaviour
             );
 
             elapsed += Time.deltaTime;
-
             yield return null;
         }
 
         airplane.transform.position = endPosition;
-
         Destroy(airplane);
     }
 }
